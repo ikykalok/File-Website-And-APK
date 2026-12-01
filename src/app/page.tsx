@@ -29,8 +29,11 @@ export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // 1. Navbar scroll visibility
+    // 1. Navbar scroll visibility & Mobile Menu
     const navbar = document.getElementById("navbar");
+    const mobileToggle = document.getElementById("mobile-menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
     const handleScroll = () => {
       if (navbar) {
         if (window.scrollY > 150) {
@@ -42,6 +45,20 @@ export default function Home() {
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
+
+    const toggleMobileMenu = () => {
+      if (mobileMenu && mobileToggle) {
+        const isOpen = mobileMenu.classList.toggle("open");
+        mobileToggle.setAttribute("aria-expanded", String(isOpen));
+      }
+    };
+    mobileToggle?.addEventListener("click", toggleMobileMenu);
+    mobileMenu?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        mobileToggle?.setAttribute("aria-expanded", "false");
+      });
+    });
 
     // 2. Live Stats & Dynamic APK Download Integration
     const animateValue = (
@@ -101,8 +118,19 @@ export default function Home() {
         }
       }
 
+      const toastEl = document.getElementById("toast-feedback");
       document.querySelectorAll<HTMLAnchorElement>(".btn-download").forEach((btn) => {
         btn.href = stats.apkDownloadUrl;
+        btn.addEventListener("click", () => {
+          if (toastEl) {
+            toastEl.textContent =
+              stats.apkDownloadUrl !== GITHUB_LATEST_RELEASE_FALLBACK
+                ? `Downloading ${stats.latestVersion || "latest"} APK...`
+                : "Opening GitHub Releases...";
+            toastEl.classList.add("show");
+            setTimeout(() => toastEl.classList.remove("show"), 3000);
+          }
+        });
       });
     };
     loadGitHubData();
@@ -230,6 +258,7 @@ export default function Home() {
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      mobileToggle?.removeEventListener("click", toggleMobileMenu);
     };
   }, []);
 
@@ -238,10 +267,25 @@ export default function Home() {
       <nav id="navbar">
         <div className="container nav-inner">
           <a href="/" className="nav-logo display-font">
-            <img src="/assets/my-file-logo.png" alt="My File Logo" className="nav-logo-img" />
+            <img
+              src="/assets/my-file-logo.png"
+              alt="My File Logo"
+              className="nav-logo-img"
+              width={38}
+              height={38}
+            />
             My File
           </a>
           <div className="nav-links">
+            <a href="#features" className="nav-text-link">
+              Features
+            </a>
+            <a href="#screenshots" className="nav-text-link">
+              Screenshots
+            </a>
+            <a href="#faq" className="nav-text-link">
+              FAQ
+            </a>
             <div
               className="nav-download-container"
               style={{ display: "flex", alignItems: "center", justifyContent: "center" }}
@@ -256,24 +300,63 @@ export default function Home() {
                 Download
               </a>
             </div>
+            <button
+              id="mobile-menu-toggle"
+              className="nav-mobile-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              type="button"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
           </div>
+        </div>
+        <div id="mobile-menu" className="nav-mobile-menu">
+          <a href="#features" className="nav-text-link">
+            Features
+          </a>
+          <a href="#screenshots" className="nav-text-link">
+            Screenshots
+          </a>
+          <a href="#faq" className="nav-text-link">
+            FAQ
+          </a>
+          <a href={GITHUB_REPO_URL} className="nav-text-link" target="_blank" rel="noopener noreferrer">
+            Source Code
+          </a>
+          <a
+            href={GITHUB_LATEST_RELEASE_FALLBACK}
+            className="btn btn-primary ripple btn-download"
+            style={{ width: "100%", textAlign: "center" }}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download APK
+          </a>
         </div>
       </nav>
 
       <header className="hero container">
-        <img
-          src="/assets/my-file-logo.png"
-          alt="My File - Smart Android File Manager Logo"
-          className="hero-logo reveal"
-        />
+        <a href="/" className="hero-logo-link reveal" aria-label="My File Home">
+          <img
+            src="/assets/my-file-logo.png"
+            alt="My File - Smart Android File Manager Logo"
+            className="hero-logo"
+            width={112}
+            height={112}
+          />
+        </a>
         <h1 className="display-xl reveal">
           Your Files. Your Control.
           <br />
           <span className="display-lg">Fast. Smart. Organized.</span>
         </h1>
         <p className="hero-sub body-md reveal">
-          My File is a modern file manager for Android with storage analysis, cloud integration,
-          remote network access, and built-in media &amp; document viewers.
+          Browse, analyze, and organize local, cloud, and network files on Android.
         </p>
         <div className="hero-ctas reveal">
           <a
@@ -309,7 +392,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="screenshots">
+      <section id="screenshots" className="screenshots">
         <div className="container screenshots-header reveal">
           <p className="screenshots-label caption-uppercase">SEE IT IN ACTION</p>
           <h2 className="screenshots-title display-md">Built for the way you manage files</h2>
@@ -318,7 +401,14 @@ export default function Home() {
           <div className="marquee-group">
             {SCREENSHOTS.map((shot, idx) => (
               <div className="phone-mockup-wrapper" key={`g1-${idx}`}>
-                <img src={shot.src} alt={shot.title} className="phone-mockup" />
+                <img
+                  src={shot.src}
+                  alt={shot.title}
+                  className="phone-mockup"
+                  loading="lazy"
+                  width={260}
+                  height={560}
+                />
                 <p className="caption" style={{ color: "var(--muted)" }}>
                   {shot.title}
                 </p>
@@ -328,7 +418,14 @@ export default function Home() {
           <div className="marquee-group">
             {SCREENSHOTS.map((shot, idx) => (
               <div className="phone-mockup-wrapper" key={`g2-${idx}`}>
-                <img src={shot.src} alt={shot.title} className="phone-mockup" />
+                <img
+                  src={shot.src}
+                  alt={shot.title}
+                  className="phone-mockup"
+                  loading="lazy"
+                  width={260}
+                  height={560}
+                />
                 <p className="caption" style={{ color: "var(--muted)" }}>
                   {shot.title}
                 </p>
@@ -338,7 +435,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="features container">
+      <section id="features" className="features container">
         <div className="features-header">
           <p className="caption-uppercase" style={{ color: "var(--muted)", marginBottom: "var(--space-sm)" }}>
             WHY MY FILE
@@ -531,7 +628,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="faq">
+      <section id="faq" className="faq">
         <div className="faq-header">
           <p className="caption-uppercase" style={{ color: "var(--muted)", marginBottom: "var(--space-sm)" }}>
             QUESTIONS
@@ -635,6 +732,9 @@ export default function Home() {
                 My File is a smart Android file manager for local storage, cloud drives, and
                 network file access.
               </div>
+              <div className="caption" style={{ marginTop: "12px", color: "var(--muted)" }}>
+                &copy; {new Date().getFullYear()} My File. All rights reserved.
+              </div>
             </div>
             <div className="footer-col-right">
               <div className="footer-column">
@@ -666,6 +766,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      <div id="toast-feedback" className="toast-feedback" role="status" aria-live="polite" />
     </div>
   );
 }
