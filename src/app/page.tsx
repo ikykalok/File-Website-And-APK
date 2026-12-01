@@ -88,33 +88,33 @@ export default function Home() {
     const loadGitHubData = async () => {
       const stats = await fetchGitHubReleaseStats();
 
-      const starsEl = document.getElementById("stat-stars");
+      const starsEl = document.getElementById("stat-stars-text");
       if (starsEl) {
         if (stats.stars !== null) {
-          animateValue(starsEl, 0, stats.stars, 1500, "⭐ ", " GitHub Stars");
+          animateValue(starsEl, 0, stats.stars, 1500, "", " GitHub Stars");
         } else {
-          starsEl.textContent = "⭐ GitHub Repository";
+          starsEl.textContent = "GitHub Repository";
         }
       }
 
-      const dlEl = document.getElementById("stat-downloads");
+      const dlEl = document.getElementById("stat-downloads-text");
       if (dlEl) {
         if (stats.totalApkDownloads !== null) {
-          animateValue(dlEl, 0, stats.totalApkDownloads, 1500, "📦 ", " APK Downloads");
+          animateValue(dlEl, 0, stats.totalApkDownloads, 1500, "", " APK Downloads");
         } else {
-          dlEl.textContent = "📦 GitHub Releases";
+          dlEl.textContent = "GitHub Releases";
         }
       }
 
-      const verEl = document.getElementById("stat-version");
+      const verEl = document.getElementById("stat-version-text");
       if (verEl) {
         if (stats.latestVersion) {
           const dateStr = stats.latestReleaseDate
             ? ` • ${new Date(stats.latestReleaseDate).toLocaleDateString()}`
             : "";
-          verEl.textContent = `🚀 ${stats.latestVersion}${dateStr}`;
+          verEl.textContent = `${stats.latestVersion}${dateStr}`;
         } else {
-          verEl.textContent = "🚀 Latest Release";
+          verEl.textContent = "Latest Release";
         }
       }
 
@@ -351,9 +351,9 @@ export default function Home() {
           />
         </a>
         <h1 className="display-xl reveal">
-          Your Files. Your Control.
+          Your files, your control
           <br />
-          <span className="display-lg">Fast. Smart. Organized.</span>
+          <span className="display-lg">Fast, smart, organized</span>
         </h1>
         <p className="hero-sub body-md reveal">
           Browse, analyze, and organize local, cloud, and network files on Android.
@@ -381,20 +381,34 @@ export default function Home() {
       <section className="ticker">
         <div className="container ticker-inner">
           <div className="ticker-item title-md reveal" id="stat-stars">
-            ⭐ GitHub Stars
+            <svg className="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span id="stat-stars-text">GitHub Stars</span>
           </div>
           <div className="ticker-item title-md reveal" id="stat-downloads">
-            📦 APK Downloads
+            <svg className="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="stat-downloads-text">APK Downloads</span>
           </div>
           <div className="ticker-item title-md reveal" id="stat-version">
-            🚀 Latest Release
+            <svg className="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+              <line x1="7" y1="7" x2="7.01" y2="7" />
+            </svg>
+            <span id="stat-version-text">Latest Release</span>
           </div>
         </div>
       </section>
 
       <section id="screenshots" className="screenshots">
         <div className="container screenshots-header reveal">
-          <p className="screenshots-label caption-uppercase">SEE IT IN ACTION</p>
+          <p className="caption" style={{ color: "var(--muted)", marginBottom: "8px" }}>
+            See it in action
+          </p>
           <h2 className="screenshots-title display-md">Built for the way you manage files</h2>
         </div>
         <div className="scroll-strip-wrapper">
@@ -437,8 +451,8 @@ export default function Home() {
 
       <section id="features" className="features container">
         <div className="features-header">
-          <p className="caption-uppercase" style={{ color: "var(--muted)", marginBottom: "var(--space-sm)" }}>
-            WHY MY FILE
+          <p className="caption" style={{ color: "var(--muted)", marginBottom: "var(--space-sm)" }}>
+            Why My File
           </p>
           <h2 className="display-md" style={{ color: "var(--ink)", marginBottom: "var(--space-sm)" }}>
             Everything you need, nothing you don&apos;t
@@ -630,8 +644,8 @@ export default function Home() {
 
       <section id="faq" className="faq">
         <div className="faq-header">
-          <p className="caption-uppercase" style={{ color: "var(--muted)", marginBottom: "var(--space-sm)" }}>
-            QUESTIONS
+          <p className="caption" style={{ color: "var(--muted)", marginBottom: "var(--space-sm)" }}>
+            Questions
           </p>
           <h2 className="display-md" style={{ color: "var(--ink)" }}>
             Straight answers

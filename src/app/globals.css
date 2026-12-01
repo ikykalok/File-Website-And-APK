@@ -232,22 +232,6 @@
       overflow: hidden;
       z-index: 1;
     }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle at 50% 50%, rgba(184, 164, 237, 0.15) 0%, rgba(255, 77, 139, 0.05) 25%, transparent 50%);
-      z-index: -1;
-      animation: rotate-gradient 20s linear infinite;
-      pointer-events: none;
-    }
-    @keyframes rotate-gradient {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
 
     @keyframes float {
       0% { transform: translateY(0px); }
@@ -429,6 +413,18 @@
     .feature-card.visible {
       opacity: 1;
       transform: translateY(0) scale(1);
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ticker-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--ink);
+      opacity: 0.75;
     }
     .feature-icon-svg {
       width: 48px;
