@@ -2,25 +2,41 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://echomusic.fun"),
-  title: "Echo Music - Free Music Streaming App for Android",
-  description: "A free, modern, open-source music streaming client for Android with YouTube Music backend. Ad-free, background playback, offline caching, and Material You design.",
-  keywords: ["Echo Music", "Music Player", "Android", "Free Music", "Open Source", "Streaming", "No Ads", "YouTube Music"],
-  authors: [{ name: "Echo Music Team" }],
+  title: "My File – Smart Android File Manager",
+  description:
+    "Discover My File, an Android file manager designed to help you browse, organize, analyze, and manage your local, cloud, and network files with ease.",
+  keywords: [
+    "My File",
+    "File Manager",
+    "Android File Manager",
+    "Storage Analyzer",
+    "Cloud Storage",
+    "FTP",
+    "SMB",
+    "APK",
+  ],
+  authors: [{ name: "ikykalok" }],
   icons: {
-    icon: "/assets/favicon-frames/frame_1.png",
+    icon: "/assets/my-file-logo.png",
   },
   openGraph: {
-    title: "Echo Music - Free Music Streaming App for Android",
-    description: "A free, modern, open-source music streaming client for Android with YouTube Music backend. Ad-free, background playback, offline caching, and Material You design.",
-    url: "https://echomusic.fun/",
+    title: "My File – Smart Android File Manager",
+    description:
+      "Discover My File, an Android file manager designed to help you browse, organize, analyze, and manage your local, cloud, and network files with ease.",
     type: "website",
     images: [
       {
-        url: "/assets/Echo.gif",
-        alt: "Echo Music - Free Music Streaming App Logo",
+        url: "/assets/my-file-logo.png",
+        alt: "My File - Smart Android File Manager Logo",
       },
     ],
+  },
+  twitter: {
+    card: "summary",
+    title: "My File – Smart Android File Manager",
+    description:
+      "Discover My File, an Android file manager designed to help you browse, organize, analyze, and manage your files with ease.",
+    images: ["/assets/my-file-logo.png"],
   },
 };
 
@@ -38,7 +54,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;700&display=swap"
           rel="stylesheet"
         />
-        <link rel="icon" type="image/png" href="/assets/favicon-frames/frame_1.png" />
+        <link rel="icon" type="image/png" href="/assets/my-file-logo.png" />
       </head>
       <body>{children}</body>
     </html>

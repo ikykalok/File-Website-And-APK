@@ -1,178 +1,49 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import confetti from "canvas-confetti";
+import {
+  fetchGitHubReleaseStats,
+  GITHUB_LATEST_RELEASE_FALLBACK,
+  GITHUB_RELEASES_URL,
+  GITHUB_REPO_URL,
+} from "@/lib/github";
+
+const SCREENSHOTS = [
+  { src: "/assets/screenshots/18003.png", title: "Home" },
+  { src: "/assets/screenshots/18006.png", title: "Main Storage" },
+  { src: "/assets/screenshots/18005.png", title: "File Actions" },
+  { src: "/assets/screenshots/18008.png", title: "Storage Analysis" },
+  { src: "/assets/screenshots/18007.png", title: "Cloud Storage" },
+  { src: "/assets/screenshots/18009.png", title: "Downloads" },
+  { src: "/assets/screenshots/18010.png", title: "Documents" },
+  { src: "/assets/screenshots/18011.png", title: "New Files" },
+  { src: "/assets/screenshots/18012.png", title: "Apps Manager" },
+  { src: "/assets/screenshots/18013.png", title: "Remote Access" },
+  { src: "/assets/screenshots/18014.png", title: "Network Access" },
+  { src: "/assets/screenshots/18016.png", title: "Settings" },
+  { src: "/assets/screenshots/18017.png", title: "About" },
+  { src: "/assets/screenshots/18018.png", title: "Audio Player" },
+];
 
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // 1. Animated Favicon Logic (63 frames cycle)
-    let currentFrame = 0;
-    const totalFrames = 63;
-    const faviconTimer = setInterval(() => {
-      currentFrame = (currentFrame + 1) % totalFrames;
-      const frameNum = currentFrame === 0 ? 1 : currentFrame;
-      const links = document.querySelectorAll<HTMLLinkElement>("link[rel*='icon']");
-      links.forEach((link) => {
-        link.href = `/assets/favicon-frames/frame_${frameNum}.png`;
-      });
-    }, 100);
-
-    // 2. Birthday Confetti Easter Egg
-    const today = new Date();
-    const month = today.getMonth();
-    const date = today.getDate();
-
-    const showBirthdayEffect = (message: string) => {
-      const bgOverlay = document.createElement("div");
-      Object.assign(bgOverlay.style, {
-        position: "fixed",
-        top: "0",
-        left: "0",
-        width: "100vw",
-        height: "100vh",
-        backgroundColor: "#ffffff",
-        zIndex: "9997",
-        pointerEvents: "none",
-        transition: "opacity 1s ease-out",
-        opacity: "1",
-      });
-      document.body.appendChild(bgOverlay);
-
-      const annivText = document.createElement("div");
-      annivText.innerText = message;
-      Object.assign(annivText.style, {
-        position: "fixed",
-        top: "50%",
-        left: "50%",
-        transform: "translate(-50%, -50%)",
-        fontSize: "clamp(28px, 6vw, 56px)",
-        fontFamily: "'Unbounded', sans-serif",
-        fontWeight: "700",
-        color: "var(--ink)",
-        textAlign: "center",
-        zIndex: "9999",
-        pointerEvents: "none",
-        transition: "opacity 1s ease-out, transform 1s ease-out",
-        opacity: "0",
-        textShadow: "0 4px 32px var(--canvas), 0 0 16px var(--canvas), 0 0 8px var(--canvas)",
-      });
-      document.body.appendChild(annivText);
-
-      setTimeout(() => {
-        annivText.style.opacity = "1";
-        annivText.style.transform = "translate(-50%, -60%)";
-      }, 100);
-
-      const duration = 3 * 1000;
-      const end = Date.now() + duration;
-      const colors = ["#b8a4ed", "#ff4d8b", "#a7c7e7", "#ffb084", "#e8b94a", "#a4d4c5"];
-
-      const frame = () => {
-        confetti({
-          particleCount: 5,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 },
-          colors: colors,
-          zIndex: 9998,
-        });
-        confetti({
-          particleCount: 5,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 },
-          colors: colors,
-          zIndex: 9998,
-        });
-
-        if (Date.now() < end) {
-          requestAnimationFrame(frame);
-        } else {
-          annivText.style.opacity = "0";
-          annivText.style.transform = "translate(-50%, -70%)";
-          bgOverlay.style.opacity = "0";
-          setTimeout(() => {
-            annivText.remove();
-            bgOverlay.remove();
-          }, 1000);
-        }
-      };
-      frame();
-    };
-
-    if (month === 8 && date === 21) {
-      showBirthdayEffect("Today is Echo Music's Birthday! 🎉");
-    } else if (month === 9 && date === 14) {
-      showBirthdayEffect("Today is the Developer's Birthday! 🎉");
-    }
-
-    // 3. Navbar scroll & Floating Support button
+    // 1. Navbar scroll visibility
     const navbar = document.getElementById("navbar");
-    const supportFab = document.getElementById("support-fab");
-    const fabBubble = document.querySelector(".support-msg-bubble");
-    const supportBtn = document.querySelector(".support-btn") as HTMLElement;
-    const footer = document.querySelector("footer");
-
-    let hasTyped = false;
-    const msg = "Hi! If you love Echo Music, consider supporting my work! ☕";
-    let typeIndex = 0;
-
-    const typeWriter = () => {
-      const typeText = document.getElementById("typewriter-text");
-      if (typeText && typeIndex < msg.length) {
-        typeText.innerHTML += msg.charAt(typeIndex);
-        typeIndex++;
-        setTimeout(typeWriter, 40);
-      } else {
-        setTimeout(() => {
-          const cursor = document.querySelector(".cursor") as HTMLElement;
-          if (cursor) cursor.style.display = "none";
-        }, 2000);
-      }
-    };
-
-    const startTypeWriter = () => {
-      if (!hasTyped) {
-        hasTyped = true;
-        setTimeout(typeWriter, 300);
-      }
-    };
-
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
       if (navbar) {
-        if (currentScrollY > 150) {
+        if (window.scrollY > 150) {
           navbar.classList.add("visible");
         } else {
           navbar.classList.remove("visible");
         }
       }
-
-      const scrollPosition = window.scrollY + window.innerHeight;
-      const bodyHeight = document.body.offsetHeight;
-      const footerHeight = footer ? footer.offsetHeight : 0;
-      const isNearBottom = scrollPosition > bodyHeight - footerHeight + 20;
-
-      if (supportFab) {
-        supportFab.style.opacity = isNearBottom ? "0" : "1";
-        if (supportBtn) supportBtn.style.pointerEvents = isNearBottom ? "none" : "auto";
-      }
-
-      if (currentScrollY > 50 && !isNearBottom) {
-        if (fabBubble) fabBubble.classList.add("show");
-        startTypeWriter();
-      } else {
-        if (fabBubble) fabBubble.classList.remove("show");
-      }
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
-    // Call once initially to set correct state
     handleScroll();
 
-    // 4. Live Stats Fetch & Counter Animation
+    // 2. Live Stats & Dynamic APK Download Integration
     const animateValue = (
       obj: HTMLElement,
       start: number,
@@ -197,55 +68,46 @@ export default function Home() {
       window.requestAnimationFrame(step);
     };
 
-    const fetchLiveStats = async () => {
-      try {
-        const repoRes = await fetch("https://api.github.com/repos/EchoMusicApp/Echo-Music");
-        if (repoRes.ok) {
-          const repoData = await repoRes.json();
-          const starsEl = document.getElementById("stat-stars");
-          if (starsEl) animateValue(starsEl, 0, repoData.stargazers_count, 2000, "⭐ ", " GitHub Stars");
+    const loadGitHubData = async () => {
+      const stats = await fetchGitHubReleaseStats();
+
+      const starsEl = document.getElementById("stat-stars");
+      if (starsEl) {
+        if (stats.stars !== null) {
+          animateValue(starsEl, 0, stats.stars, 1500, "⭐ ", " GitHub Stars");
+        } else {
+          starsEl.textContent = "⭐ GitHub Repository";
         }
-
-        const relsRes = await fetch(
-          "https://api.github.com/repos/EchoMusicApp/Echo-Music/releases?per_page=100"
-        );
-        if (relsRes.ok) {
-          const relsData = await relsRes.json();
-          let dls = 0;
-          let apkUrl = "";
-
-          relsData.forEach((rel: any) => {
-            rel.assets?.forEach((a: any) => {
-              dls += a.download_count || 0;
-            });
-          });
-
-          const latestStable = relsData.find((r: any) => !r.prerelease) || relsData[0];
-          if (latestStable) {
-            apkUrl = latestStable.html_url;
-            latestStable.assets?.forEach((a: any) => {
-              if (a.name.endsWith(".apk")) apkUrl = a.browser_download_url;
-            });
-          }
-
-          if (dls > 0) {
-            const dlEl = document.getElementById("stat-downloads");
-            if (dlEl) animateValue(dlEl, 0, dls, 2000, "📦 ", "+ Downloads");
-          }
-
-          if (apkUrl) {
-            document.querySelectorAll<HTMLAnchorElement>(".btn-download").forEach((btn) => {
-              btn.href = apkUrl;
-            });
-          }
-        }
-      } catch (e) {
-        console.warn("Could not fetch live stats", e);
       }
-    };
-    fetchLiveStats();
 
-    // 5. Button Ripple Effect (Clicks & Touches)
+      const dlEl = document.getElementById("stat-downloads");
+      if (dlEl) {
+        if (stats.totalApkDownloads !== null) {
+          animateValue(dlEl, 0, stats.totalApkDownloads, 1500, "📦 ", " APK Downloads");
+        } else {
+          dlEl.textContent = "📦 GitHub Releases";
+        }
+      }
+
+      const verEl = document.getElementById("stat-version");
+      if (verEl) {
+        if (stats.latestVersion) {
+          const dateStr = stats.latestReleaseDate
+            ? ` • ${new Date(stats.latestReleaseDate).toLocaleDateString()}`
+            : "";
+          verEl.textContent = `🚀 ${stats.latestVersion}${dateStr}`;
+        } else {
+          verEl.textContent = "🚀 Latest Release";
+        }
+      }
+
+      document.querySelectorAll<HTMLAnchorElement>(".btn-download").forEach((btn) => {
+        btn.href = stats.apkDownloadUrl;
+      });
+    };
+    loadGitHubData();
+
+    // 3. Button Ripple Effect (Clicks & Touches)
     const createRipple = (event: MouseEvent | TouchEvent) => {
       const button = event.currentTarget as HTMLElement;
       if (!button) return;
@@ -279,11 +141,11 @@ export default function Home() {
 
     const rippleButtons = document.querySelectorAll(".btn.ripple");
     rippleButtons.forEach((btn) => {
-      btn.addEventListener("mousedown", createRipple as any);
-      btn.addEventListener("touchstart", createRipple as any, { passive: true });
+      btn.addEventListener("mousedown", createRipple as EventListener);
+      btn.addEventListener("touchstart", createRipple as EventListener, { passive: true });
     });
 
-    // 6. FAQ Accordion Interaction
+    // 4. FAQ Accordion Interaction
     const faqItems = document.querySelectorAll(".faq-item");
     faqItems.forEach((item) => {
       const question = item.querySelector(".faq-question");
@@ -317,7 +179,7 @@ export default function Home() {
       }
     });
 
-    // 7. Scroll Animation Observers (Feature Cards & FAQ Items)
+    // 5. Scroll Animation Observers (Feature Cards & FAQ Items)
     const observerOptions = {
       root: null,
       rootMargin: "0px 0px -50px 0px",
@@ -353,7 +215,7 @@ export default function Home() {
       faqObserver.observe(item);
     });
 
-    // 8. General Reveal Elements Observer
+    // 6. General Reveal Elements Observer
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -366,50 +228,444 @@ export default function Home() {
     );
     document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-    // 9. Site notice auto dismiss
-    const noticeTimeout = setTimeout(() => {
-      const notice = document.getElementById("site-notice");
-      if (notice) {
-        notice.style.transform = "translateY(-100%)";
-        setTimeout(() => notice.remove(), 500);
-      }
-    }, 5000);
-
-    // 10. Countdown timer logic (Auto-unlocks download buttons)
-    let timeLeft = 30;
-    const timerSpans = document.querySelectorAll(".countdown-timer");
-    const timerMsgSpans = document.querySelectorAll(".countdown-timer-msg");
-    const countdownBtns = document.querySelectorAll<HTMLElement>(".countdown-btn");
-    const actualDownloadBtns = document.querySelectorAll<HTMLAnchorElement>(".actual-download-btn");
-    const countdownMsgs = document.querySelectorAll<HTMLElement>(".countdown-msg");
-
-    const countdownInterval = setInterval(() => {
-      timeLeft--;
-      timerSpans.forEach((span) => (span.textContent = String(timeLeft)));
-      timerMsgSpans.forEach((span) => (span.textContent = String(timeLeft)));
-
-      if (timeLeft <= 0) {
-        clearInterval(countdownInterval);
-        countdownBtns.forEach((btn) => (btn.style.display = "none"));
-        actualDownloadBtns.forEach((btn) => (btn.style.display = "inline-flex"));
-        countdownMsgs.forEach((m) => (m.style.display = "none"));
-      }
-    }, 1000);
-
     return () => {
-      clearInterval(faviconTimer);
-      clearInterval(countdownInterval);
-      clearTimeout(noticeTimeout);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      dangerouslySetInnerHTML={{
-        __html: "<nav id=\"navbar\">\n    <div class=\"container nav-inner\">\n      <a href=\"/\" class=\"nav-logo display-font\">\n        <img src=\"/assets/Echo.gif\" alt=\"\" class=\"nav-logo-img\">\n        Echo Music\n      </a>\n      <div class=\"nav-links\">\n        <div class=\"nav-download-container\" style=\"display: flex; align-items: center; justify-content: center;\">\n          <button class=\"btn btn-primary countdown-btn\" disabled style=\"height: 40px; padding: 0 16px; max-width: max-content; opacity: 0.8; cursor: not-allowed; background-color: #6a6a6a; color: white; font-size: 13px; white-space: nowrap;\">Wait <span class=\"countdown-timer\">30</span>s</button>\n          <a href=\"https://github.com/EchoMusicApp/Echo-Music/releases/latest\" class=\"btn btn-primary ripple btn-download actual-download-btn\" style=\"height: 40px; padding: 0 20px; max-width: max-content; display: none;\" target=\"_blank\" rel=\"noopener noreferrer\">Download</a>\n        </div>\n      </div>\n    </div>\n  </nav>\n\n  <header class=\"hero container\">\n    <img src=\"/assets/Echo.gif\" alt=\"Echo Music - Free Music Streaming App Logo\" class=\"hero-logo reveal\">\n    <h1 class=\"display-xl reveal\">Music that moves you.<br><span class=\"display-lg\">No ads. No limits.</span></h1>\n    <p class=\"hero-sub body-md reveal\">\n      Echo Music is a free music streaming app for Android with ad-free playback, synced lyrics, offline downloads, and an intuitive Material You experience.\n    </p>\n    <div class=\"hero-ctas reveal\">\n      <div class=\"hero-download-container\" style=\"display: flex; flex-direction: column; align-items: center; gap: 8px;\">\n        <button class=\"btn btn-primary countdown-btn\" disabled style=\"opacity: 0.8; cursor: not-allowed; background-color: #6a6a6a; color: white; width: 100%; height: auto; min-height: 48px; padding: 12px 16px; line-height: 1.3; white-space: normal; text-align: center; font-size: 14px;\">Wait <span class=\"countdown-timer\">30</span> seconds download will start automatically</button>\n        <a href=\"https://github.com/EchoMusicApp/Echo-Music/releases/latest\" class=\"btn btn-primary ripple btn-download actual-download-btn\" style=\"display: none; width: 100%;\" target=\"_blank\" rel=\"noopener noreferrer\">Download APK</a>\n        <p class=\"countdown-msg\" style=\"font-size: 13px; color: var(--muted); max-width: 280px; text-align: center; margin: 0; line-height: 1.3;\">I know ads are annoying, but it still hardly takes a minute to download, and it helps keep the project alive.</p>\n      </div>\n      <a href=\"https://github.com/EchoMusicApp/Echo-Music\" class=\"btn btn-secondary ripple\">View Source Code</a>\n    </div>\n    <p class=\"reveal\" style=\"font-size: 0.85rem; color: #a0a0a0; margin-top: 16px;\">\n      Note: If the download gets stuck at 100%, please try using a different browser.\n    </p>\n  </header>\n\n  <!-- Middle Ad Banner -->\n  <div style=\"display: flex; justify-content: center; margin: 32px 0;\">\n    \n    <div id=\"container-5a53c845f7f73674a8ffc31937e7c0e1\"></div>\n  </div>\n\n  <section class=\"ticker\">\n    <div class=\"container ticker-inner\">\n      <div class=\"ticker-item title-md reveal\" id=\"stat-stars\">\u2b50 2.1k+ GitHub Stars</div>\n      <div class=\"ticker-item title-md reveal\" id=\"stat-downloads\">\ud83d\udce6 1,000,000+ Downloads</div>\n    </div>\n  </section>\n\n  <section class=\"screenshots\">\n    <div class=\"container screenshots-header reveal\">\n      <p class=\"screenshots-label caption-uppercase\">SEE IT IN ACTION</p>\n      <h2 class=\"screenshots-title display-md\">Built for the way you listen</h2>\n    </div>\n    <div class=\"scroll-strip-wrapper\">\n\n      <div class=\"marquee-group\">\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/Home.png\" alt=\"Home\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Home</p>\n        </div>\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/search page.png\" alt=\"Search\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Search</p>\n        </div>\n\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/Material you music page.png\" alt=\"Now Playing\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Now Playing</p>\n        </div>\n\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/Apple inspired music page.png\" alt=\"Apple Style Player\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Apple Style</p>\n        </div>\n\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/lyrics.png\" alt=\"Lyrics\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Lyrics</p>\n        </div>\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/library.png\" alt=\"Library\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Library</p>\n        </div>\n      </div>\n\n      <div class=\"marquee-group\">\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/Home.png\" alt=\"Home\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Home</p>\n        </div>\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/search page.png\" alt=\"Search\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Search</p>\n        </div>\n\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/Material you music page.png\" alt=\"Now Playing\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Now Playing</p>\n        </div>\n\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/Apple inspired music page.png\" alt=\"Apple Style Player\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Apple Style</p>\n        </div>\n\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/lyrics.png\" alt=\"Lyrics\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Lyrics</p>\n        </div>\n        <div class=\"phone-mockup-wrapper\">\n          <img src=\"/assets/Screenshot/library.png\" alt=\"Library\" class=\"phone-mockup\">\n          <p class=\"caption\" style=\"color: var(--muted)\">Library</p>\n        </div>\n      </div>\n    </div>\n  </section>\n\n\n\n  <section class=\"features container\">\n    <div class=\"features-header\">\n      <p class=\"caption-uppercase\" style=\"color: var(--muted); margin-bottom: var(--space-sm);\">WHY ECHO</p>\n      <h2 class=\"display-md\" style=\"color: var(--ink); margin-bottom: var(--space-sm);\">Everything you need, nothing you don't</h2>\n      <p class=\"body-md\" style=\"color: var(--muted); max-width: 540px; margin: 0 auto;\">Eight reasons people choose Echo over every other music player.</p>\n    </div>\n    <div class=\"features-grid\">\n      <div class=\"feature-card feature-card-1 col-span-2 flex-row\">\n        <svg class=\"feature-icon-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\"/><path d=\"M12 12v9\"/><path d=\"m8 17 4 4 4-4\"/></svg>\n        <div class=\"feature-content\">\n          <h3 class=\"title-md\">Offline Playback</h3>\n          <p class=\"body-sm feature-body\">Download your music and listen anywhere - no signal needed.</p>\n        </div>\n      </div>\n      <div class=\"feature-card feature-card-2\">\n        <svg class=\"feature-icon-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 8-9.04 9.06a2.82 2.82 0 1 0 3.98 3.98L16 12\"/><circle cx=\"17\" cy=\"7\" r=\"5\"/></svg>\n        <div class=\"feature-content\">\n          <h3 class=\"title-md\">Synced Lyrics</h3>\n          <p class=\"body-sm feature-body\">Real-time lyrics that scroll along as the song plays. Never miss a word.</p>\n        </div>\n      </div>\n      <div class=\"feature-card feature-card-3\">\n        <svg class=\"feature-icon-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.9 4.9 14.2 14.2\"/></svg>\n        <div class=\"feature-content\">\n          <h3 class=\"title-md\">Zero Ads, Forever</h3>\n          <p class=\"body-sm feature-body\">No banners. No pre-rolls. No interruptions. Music the way it should be.</p>\n        </div>\n      </div>\n      <div class=\"feature-card feature-card-4\">\n        <svg class=\"feature-icon-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15V6\"/><path d=\"M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z\"/><path d=\"M12 12H3\"/><path d=\"M16 6H3\"/><path d=\"M12 18H3\"/></svg>\n        <div class=\"feature-content\">\n          <h3 class=\"title-md\">Smart Queue</h3>\n          <p class=\"body-sm feature-body\">Echo learns your listening habits and builds a queue you'll actually love.</p>\n        </div>\n      </div>\n      <div class=\"feature-card feature-card-5\">\n        <svg class=\"feature-icon-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/></svg>\n        <div class=\"feature-content\">\n          <h3 class=\"title-md\">Open Source</h3>\n          <p class=\"body-sm feature-body\">Every line of code is public. Fork it, audit it, improve it - it's yours.</p>\n        </div>\n      </div>\n\n      <div class=\"feature-card feature-card-9 col-span-2 flex-row\">\n        <svg class=\"feature-icon-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>\n        <div class=\"feature-content\">\n          <h3 class=\"title-md\">Listen Together</h3>\n          <p class=\"body-sm feature-body\">Sync music in real time with your friends, similar to Spotify Jam.</p>\n        </div>\n      </div>\n\n      <div class=\"feature-card feature-card-13\">\n        <svg class=\"feature-icon-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"22\"/></svg>\n        <div class=\"feature-content\">\n          <h3 class=\"title-md\">Podcast Support</h3>\n          <p class=\"body-sm feature-body\">Listen to your favorite podcasts alongside your music library.</p>\n        </div>\n      </div>\n      <div class=\"feature-card feature-card-14 col-span-3 flex-row\">\n        <svg class=\"feature-icon-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><path d=\"M18.7 8l-5.1 5.2-2.8-2.7L7 14.3\"/></svg>\n        <div class=\"feature-content\">\n          <h3 class=\"title-md\">Data Saver Mode</h3>\n          <p class=\"body-sm feature-body\">Automatically reduces data usage during playback for limited connections.</p>\n        </div>\n      </div>\n    </div>\n  </section>\n\n  <section class=\"faq\">\n    <div class=\"faq-header\">\n      <p class=\"caption-uppercase\" style=\"color: var(--muted); margin-bottom: var(--space-sm);\">QUESTIONS</p>\n      <h2 class=\"display-md\" style=\"color: var(--ink);\">Straight answers</h2>\n    </div>\n    <div class=\"faq-list\">\n      <div class=\"faq-item\">\n        <div class=\"faq-question\">\n          <h3 class=\"title-sm\">Is Echo Music really free?</h3>\n          <span class=\"faq-icon\">+</span>\n        </div>\n        <div class=\"faq-answer\">\n          <p class=\"body-md\">Yes, completely. Echo has no paid tiers, no ads, and no subscription. It's open-source software supported by the community.</p>\n        </div>\n      </div>\n      <div class=\"faq-item\">\n        <div class=\"faq-question\">\n          <h3 class=\"title-sm\">Where do I download Echo?</h3>\n          <span class=\"faq-icon\">+</span>\n        </div>\n        <div class=\"faq-answer\">\n          <p class=\"body-md\">Echo is distributed through GitHub Releases. Tap the Download button above to go directly to the latest APK.</p>\n        </div>\n      </div>\n      <div class=\"faq-item\">\n        <div class=\"faq-question\">\n          <h3 class=\"title-sm\">Does Echo need an account?</h3>\n          <span class=\"faq-icon\">+</span>\n        </div>\n        <div class=\"faq-answer\">\n          <p class=\"body-md\">No account, no sign-up, no tracking. Open the app and play.</p>\n        </div>\n      </div>\n\n      <div class=\"faq-item\">\n        <div class=\"faq-question\">\n          <h3 class=\"title-sm\">What Android version do I need?</h3>\n          <span class=\"faq-icon\">+</span>\n        </div>\n        <div class=\"faq-answer\">\n          <p class=\"body-md\">Echo runs on Android 6.0 (Marshmallow) and above.</p>\n        </div>\n      </div>\n      <div class=\"faq-item\">\n        <div class=\"faq-question\">\n          <h3 class=\"title-sm\">Can I contribute to Echo?</h3>\n          <span class=\"faq-icon\">+</span>\n        </div>\n        <div class=\"faq-answer\">\n          <p class=\"body-md\">Absolutely. Head to github.com/EchoMusicApp/Echo-Music to open issues, submit PRs, or suggest features. All contributors are welcome.</p>\n        </div>\n      </div>\n      <div class=\"faq-item\">\n        <div class=\"faq-question\">\n          <h3 class=\"title-sm\">Where does the music come from?</h3>\n          <span class=\"faq-icon\">+</span>\n        </div>\n        <div class=\"faq-answer\">\n          <p class=\"body-md\">Echo Music is a third-party YouTube Music client. It provides a customized app experience, but Echo Music itself does not host, own, or hold any of the songs.</p>\n        </div>\n      </div>\n\n    </div>\n  </section>\n\n\n\n  <footer>\n    <div class=\"container\">\n      <div class=\"footer-grid\">\n        <div class=\"footer-col-left\">\n          <div class=\"footer-logo display-font\">\n             <img src=\"/assets/Echo.gif\" alt=\"\">\n             Echo Music\n          </div>\n          <div class=\"footer-disclaimer caption\" style=\"margin-top: 16px; color: var(--muted); max-width: 280px; line-height: 1.4;\">\n            Echo Music is a third-party YouTube Music client. Echo Music does not host or hold any of the audio content.\n          </div>\n        </div>\n        <div class=\"footer-col-right\">\n\n          <div class=\"footer-column\">\n            <div class=\"footer-column-title display-font\">Links</div>\n            <a href=\"/privacy\" class=\"footer-link\">Privacy Policy</a>\n            <a href=\"/terms\" class=\"footer-link\">Terms & Conditions</a>\n            <a href=\"https://www.virustotal.com/gui/file/c3c56f68149f8580b895c42cd8355973421c10e38288620d7317590704ef85ff/detection\" class=\"footer-link\" target=\"_blank\" rel=\"noopener noreferrer\">VirusTotal Scan</a>\n          </div>\n\n\n        </div>\n      </div>\n    </div>\n  </footer>\n\n\n  <div class=\"support-fab\" id=\"support-fab\">\n\n    <a href=\"/donate\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration: none; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; pointer-events: none;\">\n      <div class=\"support-msg-bubble\" style=\"position: relative; margin-top: 85px;\">\n        <img src=\"/assets/cat.gif\" alt=\"Cat\" style=\"width: 90px; height: auto; position: absolute; top: -80px; left: 50%; transform: translateX(-50%); z-index: 1;\">\n        <span style=\"position: relative; z-index: 2;\"><span id=\"typewriter-text\"></span><span class=\"cursor\">|</span></span>\n      </div>\n      <div class=\"support-btn\" style=\"pointer-events: auto;\">\n        <img src=\"/assets/iad1tya.png\" alt=\"Aditya\" class=\"support-avatar\">\n      </div>\n    </a>\n  </div>\n\n  \n  \n  \n  <!-- Ads -->\n  \n  \n  \n  <!-- Direct Link: https://omg10.com/4/11642609 -->\n  \n  \n  <div id=\"site-notice\" style=\"position: fixed; top: 0; left: 0; width: 100%; background: #0a1a1a; color: #fff; text-align: center; padding: 16px; z-index: 9999; font-weight: 600; font-family: 'Inter', sans-serif; transition: transform 0.5s ease-in-out;\">\n    Site Contains the ads to cover up the costs\n  </div>"
-      }}
-    />
+    <div ref={containerRef}>
+      <nav id="navbar">
+        <div className="container nav-inner">
+          <a href="/" className="nav-logo display-font">
+            <img src="/assets/my-file-logo.png" alt="My File Logo" className="nav-logo-img" />
+            My File
+          </a>
+          <div className="nav-links">
+            <div
+              className="nav-download-container"
+              style={{ display: "flex", alignItems: "center", justifyContent: "center" }}
+            >
+              <a
+                href={GITHUB_LATEST_RELEASE_FALLBACK}
+                className="btn btn-primary ripple btn-download"
+                style={{ height: "40px", padding: "0 20px", maxWidth: "max-content" }}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <header className="hero container">
+        <img
+          src="/assets/my-file-logo.png"
+          alt="My File - Smart Android File Manager Logo"
+          className="hero-logo reveal"
+        />
+        <h1 className="display-xl reveal">
+          Your Files. Your Control.
+          <br />
+          <span className="display-lg">Fast. Smart. Organized.</span>
+        </h1>
+        <p className="hero-sub body-md reveal">
+          My File is a modern file manager for Android with storage analysis, cloud integration,
+          remote network access, and built-in media &amp; document viewers.
+        </p>
+        <div className="hero-ctas reveal">
+          <a
+            href={GITHUB_LATEST_RELEASE_FALLBACK}
+            className="btn btn-primary ripple btn-download"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download APK
+          </a>
+          <a
+            href={GITHUB_REPO_URL}
+            className="btn btn-secondary ripple"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Source Code
+          </a>
+        </div>
+      </header>
+
+      <section className="ticker">
+        <div className="container ticker-inner">
+          <div className="ticker-item title-md reveal" id="stat-stars">
+            ⭐ GitHub Stars
+          </div>
+          <div className="ticker-item title-md reveal" id="stat-downloads">
+            📦 APK Downloads
+          </div>
+          <div className="ticker-item title-md reveal" id="stat-version">
+            🚀 Latest Release
+          </div>
+        </div>
+      </section>
+
+      <section className="screenshots">
+        <div className="container screenshots-header reveal">
+          <p className="screenshots-label caption-uppercase">SEE IT IN ACTION</p>
+          <h2 className="screenshots-title display-md">Built for the way you manage files</h2>
+        </div>
+        <div className="scroll-strip-wrapper">
+          <div className="marquee-group">
+            {SCREENSHOTS.map((shot, idx) => (
+              <div className="phone-mockup-wrapper" key={`g1-${idx}`}>
+                <img src={shot.src} alt={shot.title} className="phone-mockup" />
+                <p className="caption" style={{ color: "var(--muted)" }}>
+                  {shot.title}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="marquee-group">
+            {SCREENSHOTS.map((shot, idx) => (
+              <div className="phone-mockup-wrapper" key={`g2-${idx}`}>
+                <img src={shot.src} alt={shot.title} className="phone-mockup" />
+                <p className="caption" style={{ color: "var(--muted)" }}>
+                  {shot.title}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="features container">
+        <div className="features-header">
+          <p className="caption-uppercase" style={{ color: "var(--muted)", marginBottom: "var(--space-sm)" }}>
+            WHY MY FILE
+          </p>
+          <h2 className="display-md" style={{ color: "var(--ink)", marginBottom: "var(--space-sm)" }}>
+            Everything you need, nothing you don&apos;t
+          </h2>
+          <p className="body-md" style={{ color: "var(--muted)", maxWidth: "540px", margin: "0 auto" }}>
+            Eight reasons people choose My File to organize and control their Android storage.
+          </p>
+        </div>
+
+        <div className="features-grid">
+          <div className="feature-card feature-card-1 col-span-2 flex-row">
+            <svg
+              className="feature-icon-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+            </svg>
+            <div className="feature-content">
+              <h3 className="title-md">Smart File Manager</h3>
+              <p className="body-sm feature-body">
+                Browse, copy, move, rename, and organize files across internal storage and SD cards.
+              </p>
+            </div>
+          </div>
+
+          <div className="feature-card feature-card-2">
+            <svg
+              className="feature-icon-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+              <path d="M22 12A10 10 0 0 0 12 2v10z" />
+            </svg>
+            <div className="feature-content">
+              <h3 className="title-md">Storage Analysis</h3>
+              <p className="body-sm feature-body">
+                Visualize storage usage, spot large files, and clear temporary cache files.
+              </p>
+            </div>
+          </div>
+
+          <div className="feature-card feature-card-3">
+            <svg
+              className="feature-icon-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+            </svg>
+            <div className="feature-content">
+              <h3 className="title-md">Cloud Storage</h3>
+              <p className="body-sm feature-body">
+                Connect Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex.
+              </p>
+            </div>
+          </div>
+
+          <div className="feature-card feature-card-4">
+            <svg
+              className="feature-icon-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+              <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+              <line x1="6" x2="6.01" y1="6" y2="6" />
+              <line x1="6" x2="6.01" y1="18" y2="18" />
+            </svg>
+            <div className="feature-content">
+              <h3 className="title-md">Remote &amp; Network</h3>
+              <p className="body-sm feature-body">
+                Access files over SMB, FTP, SFTP, WebDAV, or transfer via local network.
+              </p>
+            </div>
+          </div>
+
+          <div className="feature-card feature-card-5">
+            <svg
+              className="feature-icon-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+              <path d="M12 18h.01" />
+            </svg>
+            <div className="feature-content">
+              <h3 className="title-md">Apps &amp; Split APKs</h3>
+              <p className="body-sm feature-body">
+                Manage installed apps and install split APK packages directly from your device.
+              </p>
+            </div>
+          </div>
+
+          <div className="feature-card feature-card-9 col-span-2 flex-row">
+            <svg
+              className="feature-icon-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            <div className="feature-content">
+              <h3 className="title-md">Built-in Viewers</h3>
+              <p className="body-sm feature-body">
+                Open images, PDFs, audio tracks, ZIP/JAR archives, and text files right inside My File.
+              </p>
+            </div>
+          </div>
+
+          <div className="feature-card feature-card-13">
+            <svg
+              className="feature-icon-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+            <div className="feature-content">
+              <h3 className="title-md">Recycle Bin</h3>
+              <p className="body-sm feature-body">
+                Safely recover accidentally deleted files with optional recycle confirmation.
+              </p>
+            </div>
+          </div>
+
+          <div className="feature-card feature-card-14 col-span-3 flex-row">
+            <svg
+              className="feature-icon-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <div className="feature-content">
+              <h3 className="title-md">Customizable Interface</h3>
+              <p className="body-sm feature-body">
+                Customize home screen layout, folder icons, and app icons to match your workflow.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="faq">
+        <div className="faq-header">
+          <p className="caption-uppercase" style={{ color: "var(--muted)", marginBottom: "var(--space-sm)" }}>
+            QUESTIONS
+          </p>
+          <h2 className="display-md" style={{ color: "var(--ink)" }}>
+            Straight answers
+          </h2>
+        </div>
+        <div className="faq-list">
+          <div className="faq-item">
+            <div className="faq-question">
+              <h3 className="title-sm">What is My File?</h3>
+              <span className="faq-icon">+</span>
+            </div>
+            <div className="faq-answer">
+              <p className="body-md">
+                My File is an Android file manager designed to help you browse, organize, analyze,
+                and manage your local, cloud, and network files.
+              </p>
+            </div>
+          </div>
+
+          <div className="faq-item">
+            <div className="faq-question">
+              <h3 className="title-sm">Where do I download the latest version?</h3>
+              <span className="faq-icon">+</span>
+            </div>
+            <div className="faq-answer">
+              <p className="body-md">
+                My File is distributed through GitHub Releases. Tap any Download APK button above
+                to download the latest published APK.
+              </p>
+            </div>
+          </div>
+
+          <div className="faq-item">
+            <div className="faq-question">
+              <h3 className="title-sm">Which cloud and network services are supported?</h3>
+              <span className="faq-icon">+</span>
+            </div>
+            <div className="faq-answer">
+              <p className="body-md">
+                My File supports Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and
+                Yandex, plus SMB, FTP, SFTP, WebDAV, and local network access.
+              </p>
+            </div>
+          </div>
+
+          <div className="faq-item">
+            <div className="faq-question">
+              <h3 className="title-sm">What Android version do I need?</h3>
+              <span className="faq-icon">+</span>
+            </div>
+            <div className="faq-answer">
+              <p className="body-md">
+                My File runs on Android 5.0 (Lollipop) and above.
+              </p>
+            </div>
+          </div>
+
+          <div className="faq-item">
+            <div className="faq-question">
+              <h3 className="title-sm">What file types can I open inside the app?</h3>
+              <span className="faq-icon">+</span>
+            </div>
+            <div className="faq-answer">
+              <p className="body-md">
+                My File includes built-in viewers for images, audio files, PDFs, text files,
+                ZIP/JAR archives, and APK/Split APK packages.
+              </p>
+            </div>
+          </div>
+
+          <div className="faq-item">
+            <div className="faq-question">
+              <h3 className="title-sm">Where can I view the source code?</h3>
+              <span className="faq-icon">+</span>
+            </div>
+            <div className="faq-answer">
+              <p className="body-md">
+                Visit github.com/ikykalok/File-Website-And-APK to inspect the repository, track
+                releases, or report issues.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div className="container">
+          <div className="footer-grid">
+            <div className="footer-col-left">
+              <div className="footer-logo display-font">
+                <img src="/assets/my-file-logo.png" alt="My File Logo" />
+                My File
+              </div>
+              <div
+                className="footer-disclaimer caption"
+                style={{ marginTop: "16px", color: "var(--muted)", maxWidth: "280px", lineHeight: "1.4" }}
+              >
+                My File is a smart Android file manager for local storage, cloud drives, and
+                network file access.
+              </div>
+            </div>
+            <div className="footer-col-right">
+              <div className="footer-column">
+                <div className="footer-column-title display-font">Links</div>
+                <a href="/privacy" className="footer-link">
+                  Privacy Policy
+                </a>
+                <a href="/terms" className="footer-link">
+                  Terms &amp; Conditions
+                </a>
+                <a
+                  href={GITHUB_RELEASES_URL}
+                  className="footer-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub Releases
+                </a>
+                <a
+                  href={GITHUB_REPO_URL}
+                  className="footer-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Source Code
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }

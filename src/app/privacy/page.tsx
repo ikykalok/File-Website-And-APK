@@ -1,16 +1,85 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - Echo Music",
-  description: "Echo Music is built with privacy as a core principle. Learn about our privacy policies and user-controlled features.",
+  title: "Privacy Policy - My File",
+  description:
+    "Learn how My File handles device storage permissions, cloud integrations, network access, and user data.",
 };
 
 export default function PrivacyPage() {
   return (
-    <div
-      dangerouslySetInnerHTML={{
-        __html: "<div class=\"doc-container\">\n    <a href=\"/\" class=\"back-link\">\u2190 Back to Echo Music</a>\n    <h1 class=\"display-md\">Privacy Policy</h1>\n    <p><strong>Your privacy is important to us.</strong> Echo Music is designed with privacy in mind and includes user-controlled privacy features.</p>\n    \n    <h2>Privacy First Design</h2>\n    <p>Echo Music is built with privacy as a core principle. I minimize data collection and give you full control over your privacy settings.</p>\n    \n    <h3>1. Information I Collect</h3>\n    <p>Echo Music is designed to minimize data collection:</p>\n    <ul>\n      <li><strong>No Personal Data:</strong> I do not collect personal information such as names, email addresses, or phone numbers</li>\n      <li><strong>Analytics:</strong> Anonymous usage analytics to improve app performance and user experience (can be disabled by user)</li>\n      <li><strong>Crash Reports:</strong> Anonymous crash reporting to help fix bugs and improve stability (can be disabled by user)</li>\n      <li><strong>App Preferences:</strong> Your app settings and preferences are stored locally on your device</li>\n    </ul>\n\n    <h3>2. How I Use Information</h3>\n    <p>Any information collected is used solely to:</p>\n    <ul>\n      <li>Improve app performance and user experience</li>\n      <li>Fix bugs and crashes</li>\n      <li>Understand app usage patterns (anonymously)</li>\n      <li>Enhance features and functionality based on user behavior</li>\n    </ul>\n\n    <h3>3. Third-Party Services</h3>\n    <p>Echo Music integrates with:</p>\n    <ul>\n      <li><strong>YouTube Music:</strong> Subject to Google's Privacy Policy</li>\n      <li><strong>Firebase:</strong> For analytics and crash reporting (can be disabled)</li>\n    </ul>\n    <p>I recommend reviewing the privacy policies of these third-party services.</p>\n\n    <h3>4. Data Storage</h3>\n    <p>All user data is stored locally on your device:</p>\n    <ul>\n      <li>Music preferences and settings</li>\n      <li>Downloaded music files</li>\n      <li>Playlist information</li>\n      <li>App cache and temporary files</li>\n    </ul>\n\n    <h3>5. Privacy Controls</h3>\n    <p>You have full control over your privacy and can disable all data collection:</p>\n    <ul>\n      <li><strong>Settings Menu:</strong> Easily disable analytics and crash reporting with a simple toggle</li>\n      <li><strong>Welcome Screen:</strong> Choose privacy preferences during setup - opt out of all data collection</li>\n      <li><strong>Clear Data:</strong> Clear all app data at any time</li>\n      <li><strong>Uninstall:</strong> Remove all data by uninstalling the app</li>\n      <li><strong>Open Source:</strong> Since Echo Music is open source, you can review all code and verify our privacy practices</li>\n    </ul>\n\n    <h3>6. Data Security</h3>\n    <p>I implement appropriate security measures to protect your information:</p>\n    <ul>\n      <li>Local data encryption where applicable</li>\n      <li>Secure communication with third-party services</li>\n      <li>Regular security updates</li>\n    </ul>\n\n    <h3>7. Children's Privacy</h3>\n    <p>Echo Music is not intended for children under 13. I do not knowingly collect personal information from children under 13.</p>\n\n    <h3>8. International Users</h3>\n    <p>If you are using Echo Music from outside the United States, please note that your information may be transferred to, stored, and processed in the United States.</p>\n\n    <h3>9. Changes to Privacy Policy</h3>\n    <p>I may update this Privacy Policy from time to time. I will notify users of any material changes by updating the \"Last updated\" date below.</p>\n\n    <h3>10. Contact Us</h3>\n    <p>If you have any questions about this Privacy Policy, please contact us at:</p>\n    <ul>\n      <li><a href=\"mailto:hello@echomusic.fun\">hello@echomusic.fun</a></li>\n    </ul>\n\n    <h3>11. Open Source Transparency</h3>\n    <p>Echo Music is open source, which means:</p>\n    <ul>\n      <li>All source code is publicly available for review</li>\n      <li>You can verify our privacy practices by examining the code</li>\n      <li>Community members can contribute to improving privacy features</li>\n    </ul>\n    \n    <p style=\"margin-top: 48px; color: var(--muted);\"><em>Last updated: September 25, 2025</em></p>\n  </div>"
-      }}
-    />
+    <div className="doc-container">
+      <a href="/" className="back-link">
+        &larr; Back to My File
+      </a>
+      <h1 className="display-md">Privacy Policy</h1>
+      <p>
+        <strong>Your privacy matters.</strong> This Privacy Policy explains how My File accesses
+        device storage, network connections, and optional cloud services.
+      </p>
+
+      <h2>1. Storage &amp; Device Permissions</h2>
+      <p>
+        My File requires storage permissions (such as{" "}
+        <code>MANAGE_EXTERNAL_STORAGE</code>, <code>READ_EXTERNAL_STORAGE</code>, and{" "}
+        <code>WRITE_EXTERNAL_STORAGE</code>) solely to browse, copy, move, rename, analyze, and
+        delete files on your device.
+      </p>
+      <ul>
+        <li>
+          <strong>Installed Apps:</strong> <code>QUERY_ALL_PACKAGES</code> and{" "}
+          <code>REQUEST_INSTALL_PACKAGES</code> are used for the Apps Manager and Split APK
+          installer features.
+        </li>
+        <li>
+          <strong>Local Preferences:</strong> App settings, folder customizations, and Recycle Bin
+          preferences are stored locally on your device.
+        </li>
+      </ul>
+
+      <h2>2. Cloud Storage Integrations</h2>
+      <p>
+        If you choose to connect a cloud storage provider (such as Google Drive, Dropbox, OneDrive,
+        Box, Nextcloud, pCloud, or Yandex), My File authenticates directly with that provider using
+        their official authorization flow. Your cloud files are accessed only at your request.
+      </p>
+
+      <h2>3. Network &amp; Remote Access</h2>
+      <p>
+        My File uses internet and Wi-Fi permissions to support cloud storage, remote protocols
+        (SMB, FTP, SFTP, WebDAV), and local network file sharing (HTTP server).
+      </p>
+
+      <h2>4. Third-Party Services &amp; Analytics</h2>
+      <p>
+        My File includes Google Mobile Ads SDK configuration in its manifest. Firebase Analytics
+        collection is disabled in the application configuration.
+      </p>
+
+      <h2>5. Your Control</h2>
+      <ul>
+        <li>You can revoke storage or network permissions at any time in Android Settings.</li>
+        <li>You can disconnect any linked cloud or remote account within the app.</li>
+        <li>Uninstalling My File removes all locally stored app preferences.</li>
+      </ul>
+
+      <h2>6. Contact &amp; Source Code</h2>
+      <p>
+        For questions, issues, or feedback, please visit{" "}
+        <a
+          href="https://github.com/ikykalok/File-Website-And-APK"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ textDecoration: "underline" }}
+        >
+          github.com/ikykalok/File-Website-And-APK
+        </a>
+        .
+      </p>
+
+      <p style={{ marginTop: "48px", color: "var(--muted)" }}>
+        <em>Last updated: December 1, 2026</em>
+      </p>
+    </div>
   );
 }

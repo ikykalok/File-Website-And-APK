@@ -1,16 +1,79 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions - Echo Music",
-  description: "Terms and conditions for downloading, installing, or using the Echo Music Android application.",
+  title: "Terms & Conditions - My File",
+  description:
+    "Terms and conditions for downloading, installing, and using the My File Android application.",
 };
 
 export default function TermsPage() {
   return (
-    <div
-      dangerouslySetInnerHTML={{
-        __html: "<div class=\"doc-container\">\n    <a href=\"/\" class=\"back-link\">\u2190 Back to Echo Music</a>\n    <h1 class=\"display-md\">Terms & Conditions</h1>\n    <p><strong>Please read these terms carefully before using Echo Music.</strong> By using our app, you agree to be bound by these terms.</p>\n    \n    <h2>Important Legal Information</h2>\n    <p>Echo Music is a free, open-source application. By using this app, you agree to comply with all applicable laws and respect intellectual property rights.</p>\n    \n    <h3>1. Acceptance of Terms</h3>\n    <p>By downloading, installing, or using Echo Music (\"the App\"), you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use the App.</p>\n\n    <h3>2. Description of Service</h3>\n    <p>Echo Music is a free, open-source music streaming application for Android devices that integrates with YouTube Music to provide ad-free music streaming services.</p>\n\n    <h3>3. User Responsibilities</h3>\n    <p>Users are responsible for:</p>\n    <ul>\n      <li>Complying with all applicable laws and regulations</li>\n      <li>Respecting copyright and intellectual property rights</li>\n      <li>Using the App only for personal, non-commercial purposes</li>\n      <li>Not attempting to reverse engineer or modify the App</li>\n    </ul>\n\n    <h3>4. Third-Party Services</h3>\n    <p>Echo Music integrates with third-party services including YouTube Music. Users must comply with the terms of service of these platforms. I am not responsible for the availability or content of these third-party services.</p>\n\n    <h3>5. Privacy</h3>\n    <p>Your privacy is important to us. Please review our <a href=\"/privacy\" style=\"text-decoration:underline;\">Privacy Policy</a> to understand how I collect, use, and protect your information.</p>\n\n    <h3>6. Disclaimer of Warranties</h3>\n    <p>Echo Music is provided \"as is\" without any warranties, express or implied. I do not guarantee that the App will be error-free or continuously available.</p>\n\n    <h3>7. Limitation of Liability</h3>\n    <p>In no event shall Echo Music or its developers be liable for any indirect, incidental, special, or consequential damages arising from the use of the App.</p>\n\n    <h3>8. Modifications</h3>\n    <p>I reserve the right to modify these Terms and Conditions at any time. Continued use of the App after changes constitutes acceptance of the new terms.</p>\n\n    <h3>9. Open Source License</h3>\n    <p>Echo Music is released under the GNU General Public License v3.0 (GPL-3.0). This means you are free to use, modify, and distribute the software under the terms of this license.</p>\n\n    <h3>10. Contact Information</h3>\n    <p>If you have any questions about these Terms and Conditions, please contact us:</p>\n    <ul>\n      <li><a href=\"mailto:hello@echomusic.fun\">hello@echomusic.fun</a></li>\n    </ul>\n    \n    <p style=\"margin-top: 48px; color: var(--muted);\"><em>Last updated: September 25, 2025</em></p>\n  </div>"
-      }}
-    />
+    <div className="doc-container">
+      <a href="/" className="back-link">
+        &larr; Back to My File
+      </a>
+      <h1 className="display-md">Terms &amp; Conditions</h1>
+      <p>
+        <strong>Please read these terms carefully before using My File.</strong> By downloading or
+        using the app, you agree to these terms.
+      </p>
+
+      <h2>1. Application Usage</h2>
+      <p>
+        My File is an Android file management application designed for browsing, organizing,
+        analyzing, and managing local, cloud, and network files.
+      </p>
+
+      <h2>2. User Responsibilities</h2>
+      <ul>
+        <li>You are responsible for the files you create, modify, move, or delete using My File.</li>
+        <li>
+          Always verify before permanently deleting files or emptying the Recycle Bin, as permanent
+          deletions cannot be undone.
+        </li>
+        <li>
+          When using network or remote access features (SMB, FTP, SFTP, WebDAV, or local HTTP
+          sharing), ensure you are on a trusted network.
+        </li>
+      </ul>
+
+      <h2>3. Device Storage Access</h2>
+      <p>
+        My File accesses your device storage only to perform file operations you initiate. You may
+        grant or revoke storage permissions at any time through your Android system settings.
+      </p>
+
+      <h2>4. Third-Party Integrations</h2>
+      <p>
+        My File allows optional connections to third-party cloud providers (such as Google Drive,
+        Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex). Your use of those services is
+        subject to their respective terms and privacy policies.
+      </p>
+
+      <h2>5. Disclaimer of Warranties</h2>
+      <p>
+        My File is provided &ldquo;as is&rdquo; without warranties of any kind, express or implied.
+        The developer is not liable for any data loss or damages arising from the use of the
+        application.
+      </p>
+
+      <h2>6. Updates &amp; Availability</h2>
+      <p>
+        Updates and APK releases are published on{" "}
+        <a
+          href="https://github.com/ikykalok/File-Website-And-APK/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ textDecoration: "underline" }}
+        >
+          GitHub Releases
+        </a>
+        . Features may be added, modified, or removed in future versions.
+      </p>
+
+      <p style={{ marginTop: "48px", color: "var(--muted)" }}>
+        <em>Last updated: December 1, 2026</em>
+      </p>
+    </div>
   );
 }

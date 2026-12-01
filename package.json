@@ -1,8 +1,8 @@
 {
-  "name": "echomusic-website",
+  "name": "my-file-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Echo Music - Free Music Streaming App for Android official website clone",
+  "description": "My File - Smart Android File Manager official download website",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

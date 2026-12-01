@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 export default function DonatePage() {
   useEffect(() => {
-    const redirectUrl = "https://support.iad1tya.cyou/";
+    const redirectUrl = "https://buymeacoffee.com/ikyk";
     const totalTime = 5000;
     const intervalTime = 50;
     let elapsedTime = 0;
