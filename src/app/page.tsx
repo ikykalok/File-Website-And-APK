@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { InteractiveAppPreview } from "@/components/InteractiveAppPreview";
 import {
   fetchGitHubReleaseStats,
   GITHUB_LATEST_RELEASE_FALLBACK,
@@ -490,8 +491,16 @@ export default function Home() {
             </span>
           </div>
         </div>
-        <div className="hero-visual">
-          <AppScreen />
+        <div className="hero-visual" style={{ flexDirection: "column", alignItems: "center", gap: "12px" }}>
+          <div style={{ textAlign: "center" }}>
+            <span className="section-label" style={{ marginBottom: "4px" }}>
+              Try My File
+            </span>
+            <p style={{ fontSize: "12px", color: "var(--muted)", margin: 0 }}>
+              Explore the My File experience right here. No installation required.
+            </p>
+          </div>
+          <InteractiveAppPreview />
         </div>
       </section>
 
