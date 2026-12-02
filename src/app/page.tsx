@@ -226,24 +226,28 @@ const features = [
 
 const faqs = [
   [
-    "Is My File really free?",
-    "Yes. My File is free to download and use, with no subscriptions or surprise paywalls.",
+    "What is My File?",
+    "My File is an Android file manager for browsing, organizing, analyzing, and managing local, cloud, and network files.",
   ],
   [
-    "Which Android versions are supported?",
-    "My File works on Android 5.0 and newer, and is thoughtfully optimized for phones, tablets and foldables.",
+    "Where do I download the latest version?",
+    "Tap any Download button on this page to get the latest published APK directly from GitHub Releases.",
   ],
   [
-    "Can I connect cloud and network storage?",
-    "Yes. Connect Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, Yandex, SMB, FTP, SFTP and WebDAV from one place.",
+    "Which cloud and network services are supported?",
+    "My File supports Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex, plus SMB, FTP, SFTP, and WebDAV.",
   ],
   [
-    "What file types can I preview?",
-    "You can preview common images, audio, PDFs, text files, ZIP/JAR archives and APK packages without leaving the app.",
+    "What Android version do I need?",
+    "My File supports Android 5.0 (Lollipop, API 21) and above.",
   ],
   [
-    "Where can I review the source code?",
-    "Use the GitHub link in the navigation or footer to explore the repository, releases and contribute.",
+    "What file types can I open inside the app?",
+    "My File includes built-in viewers for images, audio files, PDFs, text files, ZIP/JAR archives, and APK/Split APK packages.",
+  ],
+  [
+    "Can I recover deleted files?",
+    "Yes. My File includes a Recycle Bin with optional confirmation so you can restore accidentally deleted items.",
   ],
 ];
 
@@ -723,33 +727,31 @@ export default function Home() {
       </section>
 
       <section className="section faq" id="faq">
-        <div className="faq-intro">
-          <div className="section-label">Good to know</div>
+        <div className="faq-header">
+          <div className="section-label">Questions</div>
           <h2>
-            Questions,
-            <br />
-            <em>answered simply.</em>
+            Straight <em>answers.</em>
           </h2>
-          <p>Still curious? Explore the repository or open an issue on GitHub.</p>
-          <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
-            github.com/ikykalok/File-Website-And-APK <Icon name="arrow" size={16} />
-          </a>
         </div>
         <div className="faq-list">
-          {faqs.map(([question, answer], index) => (
-            <div className={`faq-item ${openFaq === index ? "open" : ""}`} key={question}>
-              <button
-                type="button"
-                onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
-              >
-                <span>{question}</span>
-                <i>{openFaq === index ? "−" : "+"}</i>
-              </button>
-              <div className="faq-answer">
-                <p>{answer}</p>
+          {faqs.map(([question, answer], index) => {
+            const isOpen = openFaq === index;
+            return (
+              <div className={`faq-item ${isOpen ? "open" : ""}`} key={question}>
+                <button
+                  type="button"
+                  className="faq-question"
+                  onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                >
+                  <span>{question}</span>
+                  <span className="faq-icon">{isOpen ? "−" : "+"}</span>
+                </button>
+                <div className="faq-answer">
+                  <p>{answer}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
