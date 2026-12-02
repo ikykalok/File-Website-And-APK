@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "My File – Smart Android File Manager",
+  title: "My File – A calmer way to manage files",
   description:
-    "Discover My File, an Android file manager designed to help you browse, organize, analyze, and manage your local, cloud, and network files with ease.",
+    "Meet the beautifully simple file manager that brings your device, cloud and network storage together—fast, private and refreshingly organized.",
   keywords: [
     "My File",
     "File Manager",
@@ -20,23 +20,16 @@ export const metadata: Metadata = {
     icon: "/assets/my-file-logo.png",
   },
   openGraph: {
-    title: "My File – Smart Android File Manager",
+    title: "My File – A calmer way to manage files",
     description:
-      "Discover My File, an Android file manager designed to help you browse, organize, analyze, and manage your local, cloud, and network files with ease.",
+      "Meet the beautifully simple file manager that brings your device, cloud and network storage together—fast, private and refreshingly organized.",
     type: "website",
     images: [
       {
         url: "/assets/my-file-logo.png",
-        alt: "My File - Smart Android File Manager Logo",
+        alt: "My File Logo",
       },
     ],
-  },
-  twitter: {
-    card: "summary",
-    title: "My File – Smart Android File Manager",
-    description:
-      "Discover My File, an Android file manager designed to help you browse, organize, analyze, and manage your files with ease.",
-    images: ["/assets/my-file-logo.png"],
   },
 };
 
@@ -51,7 +44,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <link rel="icon" type="image/png" href="/assets/my-file-logo.png" />

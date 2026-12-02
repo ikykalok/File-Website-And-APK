@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main
-      className="container"
+      className="section"
       style={{
         minHeight: "80vh",
         display: "flex",
@@ -20,26 +20,16 @@ export default function NotFound() {
         padding: "80px 24px",
       }}
     >
-      <Link href="/" className="hero-logo-link" style={{ marginBottom: "24px" }}>
-        <img
-          src="/assets/my-file-logo.png"
-          alt="My File Logo"
-          className="hero-logo"
-          width={96}
-          height={96}
-          style={{ width: "96px", height: "96px", animation: "none" }}
-        />
-      </Link>
-      <p className="caption-uppercase" style={{ color: "var(--muted)", marginBottom: "12px" }}>
-        ERROR 404
-      </p>
-      <h1 className="display-md" style={{ marginBottom: "16px" }}>
+      <div className="section-label" style={{ marginBottom: "12px" }}>
+        Error 404
+      </div>
+      <h1 style={{ fontSize: "clamp(36px, 5vw, 56px)", letterSpacing: "-2px", marginBottom: "16px" }}>
         Page not found
       </h1>
-      <p className="body-md" style={{ color: "var(--muted)", maxWidth: "420px", marginBottom: "32px" }}>
+      <p style={{ color: "var(--muted)", maxWidth: "420px", marginBottom: "32px", fontSize: "17px" }}>
         The page you&apos;re looking for doesn&apos;t exist or has been moved.
       </p>
-      <Link href="/" className="btn btn-primary ripple">
+      <Link href="/" className="button">
         Back to Home
       </Link>
     </main>
