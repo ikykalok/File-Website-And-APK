@@ -133,9 +133,10 @@ export function InteractiveAppPreview() {
           height: "580px",
           display: "flex",
           flexDirection: "column",
-          background: "#f5f7f2",
-          border: "8px solid #13342a",
-          borderRadius: "38px",
+          background: "#FFF8EE",
+          border: "3px solid #171512",
+          boxShadow: "6px 6px 0px #171512",
+          borderRadius: "34px",
           overflow: "hidden",
           position: "relative",
         }}
@@ -261,8 +262,10 @@ export function InteractiveAppPreview() {
                   }
                 }}
                 style={{
-                  background: "#13342a",
-                  color: "#ffffff",
+                  background: "#FFF09A",
+                  color: "#171512",
+                  border: "2.5px solid #171512",
+                  boxShadow: "4px 4px 0px #171512",
                   borderRadius: "20px",
                   padding: "14px",
                   marginBottom: "14px",
@@ -270,31 +273,32 @@ export function InteractiveAppPreview() {
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                  <span style={{ fontSize: "11px", fontWeight: 600, opacity: 0.9 }}>Main storage ↗</span>
+                  <span style={{ fontSize: "11px", fontWeight: 800 }}>Main storage ↗</span>
                   <span
                     style={{
                       fontSize: "10px",
-                      fontWeight: 700,
+                      fontWeight: 800,
                       padding: "2px 8px",
                       borderRadius: "99px",
-                      background: "rgba(255,255,255,0.12)",
-                      color: "#d4ea9a",
+                      background: "#FFFCF6",
+                      border: "1.5px solid #171512",
+                      color: "#171512",
                     }}
                   >
                     30% used
                   </span>
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: "6px", marginBottom: "8px" }}>
-                  <span style={{ fontSize: "24px", fontWeight: 800, color: "#d4ea9a", fontFamily: "Manrope, sans-serif" }}>
+                  <span style={{ fontSize: "24px", fontWeight: 800, color: "#171512", fontFamily: "Manrope, sans-serif" }}>
                     38.5
                   </span>
-                  <span style={{ fontSize: "11px", opacity: 0.85 }}>GB of 128 GB</span>
+                  <span style={{ fontSize: "11px", fontWeight: 600 }}>GB of 128 GB</span>
                 </div>
-                <div style={{ height: "6px", borderRadius: "99px", background: "rgba(255,255,255,0.15)", overflow: "hidden", marginBottom: "10px" }}>
-                  <div style={{ width: "30%", height: "100%", background: "#d4ea9a", borderRadius: "99px" }} />
+                <div style={{ height: "8px", borderRadius: "99px", background: "#FFFCF6", border: "1.5px solid #171512", overflow: "hidden", marginBottom: "10px" }}>
+                  <div style={{ width: "30%", height: "100%", background: "#171512", borderRadius: "99px" }} />
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span style={{ fontSize: "10px", opacity: 0.8 }}>89.5 GB free</span>
+                  <span style={{ fontSize: "10px", fontWeight: 700 }}>89.5 GB free</span>
                   <button
                     type="button"
                     onClick={(e) => {
@@ -302,13 +306,14 @@ export function InteractiveAppPreview() {
                       setScreen("analysis");
                     }}
                     style={{
-                      background: "#d4ea9a",
-                      color: "#13342a",
-                      border: 0,
+                      background: "#E9DDFB",
+                      color: "#171512",
+                      border: "2px solid #171512",
+                      boxShadow: "2px 2px 0px #171512",
                       borderRadius: "99px",
-                      padding: "5px 10px",
+                      padding: "4px 10px",
                       fontSize: "10px",
-                      fontWeight: 700,
+                      fontWeight: 800,
                       cursor: "pointer",
                     }}
                   >
