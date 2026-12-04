@@ -2,7 +2,32 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { InteractiveAppPreview } from "@/components/InteractiveAppPreview";
+import dynamic from "next/dynamic";
+
+const InteractiveAppPreview = dynamic(
+  () => import("@/components/InteractiveAppPreview").then((m) => m.InteractiveAppPreview),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="phone-wrap"
+        style={{
+          height: "600px",
+          background: "#FFF8EE",
+          border: "3px solid #171512",
+          boxShadow: "6px 6px 0px #171512",
+          borderRadius: "34px",
+          display: "grid",
+          placeItems: "center",
+          fontWeight: 700,
+          fontSize: "14px",
+        }}
+      >
+        Loading interactive preview...
+      </div>
+    ),
+  }
+);
 import {
   fetchGitHubReleaseStats,
   GITHUB_LATEST_RELEASE_FALLBACK,
