@@ -255,10 +255,21 @@ const faqs = [
 function Logo() {
   return (
     <a className="brand" href="#top" aria-label="My File home">
-      <span className="logo-mark">
-        <Icon name="folder" size={19} />
-        <i />
-      </span>
+      <img
+        src="/assets/my-file-logo.png"
+        alt="My File"
+        width={40}
+        height={40}
+        style={{
+          width: "40px",
+          height: "40px",
+          objectFit: "contain",
+          borderRadius: "12px",
+          border: "2.5px solid #171512",
+          boxShadow: "3px 3px 0px #171512",
+          flexShrink: 0,
+        }}
+      />
       <span>
         my<span>file</span>
       </span>
@@ -768,8 +779,14 @@ export default function Home() {
         <div className="download-card">
           <div className="download-orb orb-left" />
           <div className="download-orb orb-right" />
-          <span className="download-logo">
-            <Icon name="folder" size={27} />
+          <span className="download-logo" style={{ overflow: "hidden", padding: 0 }}>
+            <img
+              src="/assets/my-file-logo.png"
+              alt="My File"
+              width={60}
+              height={60}
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+            />
           </span>
           <div className="section-label light">Make space for better</div>
           <h2>
