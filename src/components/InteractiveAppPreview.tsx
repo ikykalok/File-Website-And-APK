@@ -175,8 +175,7 @@ export function InteractiveAppPreview() {
                 justifyContent: "space-between",
                 padding: "10px 12px",
                 background: isSelected ? "#FFF09A" : "#FFFCF6",
-                border: "2px solid #171512",
-                boxShadow: "2px 2px 0px #171512",
+                border: "1.5px solid #171512",
                 borderRadius: "14px",
               }}
             >
@@ -227,7 +226,7 @@ export function InteractiveAppPreview() {
                     width: "20px",
                     height: "20px",
                     borderRadius: "6px",
-                    border: "2px solid #171512",
+                    border: "1.5px solid #171512",
                     background: isSelected ? "#171512" : "#FFFFFF",
                     color: "#FFF09A",
                     fontSize: "11px",
@@ -258,8 +257,7 @@ export function InteractiveAppPreview() {
           display: "flex",
           flexDirection: "column",
           background: "#FFF8EE",
-          border: "3px solid #171512",
-          boxShadow: "6px 6px 0px #171512",
+          border: "1.5px solid #171512",
           borderRadius: "34px",
           overflow: "hidden",
           position: "relative",
@@ -293,9 +291,8 @@ export function InteractiveAppPreview() {
                   width: "30px",
                   height: "30px",
                   borderRadius: "10px",
-                  border: "2px solid #171512",
+                  border: "1.5px solid #171512",
                   background: "#FFFCF6",
-                  boxShadow: "2px 2px 0px #171512",
                   cursor: "pointer",
                   fontWeight: 800,
                   fontSize: "14px",
@@ -312,9 +309,8 @@ export function InteractiveAppPreview() {
                   width: "30px",
                   height: "30px",
                   borderRadius: "10px",
-                  border: "2px solid #171512",
+                  border: "1.5px solid #171512",
                   background: "#FFFCF6",
-                  boxShadow: "2px 2px 0px #171512",
                   cursor: "pointer",
                   fontWeight: 800,
                   fontSize: "14px",
@@ -348,9 +344,8 @@ export function InteractiveAppPreview() {
                   width: "30px",
                   height: "30px",
                   borderRadius: "10px",
-                  border: "2px solid #171512",
+                  border: "1.5px solid #171512",
                   background: "#FFF09A",
-                  boxShadow: "2px 2px 0px #171512",
                   cursor: "pointer",
                   fontSize: "12px",
                 }}
@@ -367,9 +362,8 @@ export function InteractiveAppPreview() {
                   width: "30px",
                   height: "30px",
                   borderRadius: "10px",
-                  border: "2px solid #171512",
+                  border: "1.5px solid #171512",
                   background: "#E9DDFB",
-                  boxShadow: "2px 2px 0px #171512",
                   cursor: "pointer",
                   fontSize: "12px",
                   fontWeight: 800,
@@ -396,8 +390,7 @@ export function InteractiveAppPreview() {
                 style={{
                   background: "#FFF09A",
                   color: "#171512",
-                  border: "2.5px solid #171512",
-                  boxShadow: "4px 4px 0px #171512",
+                  border: "1.5px solid #171512",
                   borderRadius: "20px",
                   padding: "14px",
                   marginBottom: "14px",
@@ -437,8 +430,7 @@ export function InteractiveAppPreview() {
                     style={{
                       background: "#E9DDFB",
                       color: "#171512",
-                      border: "2px solid #171512",
-                      boxShadow: "2px 2px 0px #171512",
+                      border: "1.5px solid #171512",
                       borderRadius: "99px",
                       padding: "4px 10px",
                       fontSize: "10px",
@@ -473,8 +465,7 @@ export function InteractiveAppPreview() {
                     onClick={() => navigateTo(target)}
                     style={{
                       background: "#FFFCF6",
-                      border: "2px solid #171512",
-                      boxShadow: "2px 2px 0px #171512",
+                      border: "1.5px solid #171512",
                       borderRadius: "14px",
                       padding: "10px 8px",
                       textAlign: "left",
@@ -504,8 +495,7 @@ export function InteractiveAppPreview() {
                     onClick={() => navigateTo(target)}
                     style={{
                       background: "#FFFCF6",
-                      border: "2px solid #171512",
-                      boxShadow: "2px 2px 0px #171512",
+                      border: "1.5px solid #171512",
                       borderRadius: "14px",
                       padding: "10px 8px",
                       textAlign: "left",
@@ -530,7 +520,7 @@ export function InteractiveAppPreview() {
                   width: "100%",
                   padding: "10px 12px",
                   borderRadius: "14px",
-                  border: "2px solid #171512",
+                  border: "1.5px solid #171512",
                   background: "#FFFCF6",
                   fontSize: "12px",
                   marginBottom: "10px",
@@ -569,11 +559,11 @@ export function InteractiveAppPreview() {
             </>
           ) : screen === "analysis" ? (
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-              <div style={{ background: "#FFF09A", borderRadius: "16px", padding: "12px", border: "2px solid #171512", boxShadow: "3px 3px 0px #171512" }}>
+              <div style={{ background: "#FFF09A", borderRadius: "16px", padding: "12px", border: "1.5px solid #171512", boxShadow: "3px 3px 0px #171512" }}>
                 <div style={{ fontSize: "12px", fontWeight: 800 }}>Main storage · 89.5 GB free</div>
                 <div style={{ fontSize: "11px", marginTop: "4px" }}>Images: 8.7 MB · Audio: 8.8 MB · Videos: 62.7 MB</div>
               </div>
-              <div style={{ background: "#E9DDFB", borderRadius: "16px", padding: "12px", border: "2px solid #171512", boxShadow: "3px 3px 0px #171512" }}>
+              <div style={{ background: "#E9DDFB", borderRadius: "16px", padding: "12px", border: "1.5px solid #171512", boxShadow: "3px 3px 0px #171512" }}>
                 <div style={{ fontSize: "12px", fontWeight: 800 }}>Cache files</div>
                 <div style={{ fontSize: "11px", marginTop: "4px" }}>Temporary app cache can be cleared in the Android app.</div>
               </div>
@@ -608,7 +598,7 @@ export function InteractiveAppPreview() {
                   style={{
                     padding: "10px 12px",
                     background: "#FFFCF6",
-                    border: "2px solid #171512",
+                    border: "1.5px solid #171512",
                     borderRadius: "14px",
                     textAlign: "left",
                     fontWeight: 700,
@@ -630,7 +620,7 @@ export function InteractiveAppPreview() {
                   style={{
                     padding: "10px 12px",
                     background: "#FFFCF6",
-                    border: "2px solid #171512",
+                    border: "1.5px solid #171512",
                     borderRadius: "14px",
                     textAlign: "left",
                     fontWeight: 700,
@@ -644,16 +634,16 @@ export function InteractiveAppPreview() {
             </div>
           ) : screen === "settings" ? (
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-              <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px", background: "#FFFCF6", border: "2px solid #171512", borderRadius: "14px", fontSize: "12px", fontWeight: 700 }}>
+              <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px", background: "#FFFCF6", border: "1.5px solid #171512", borderRadius: "14px", fontSize: "12px", fontWeight: 700 }}>
                 <span>Show hidden files</span>
                 <input type="checkbox" checked={showHidden} onChange={(e) => setShowHidden(e.target.checked)} />
               </label>
-              <div style={{ padding: "12px", background: "#E9DDFB", border: "2px solid #171512", borderRadius: "14px", fontSize: "12px", fontWeight: 700 }}>
+              <div style={{ padding: "12px", background: "#E9DDFB", border: "1.5px solid #171512", borderRadius: "14px", fontSize: "12px", fontWeight: 700 }}>
                 Recycle Bin enabled by default
               </div>
             </div>
           ) : (
-            <div style={{ padding: "16px", background: "#FFFCF6", border: "2px solid #171512", borderRadius: "16px", fontSize: "12px" }}>
+            <div style={{ padding: "16px", background: "#FFFCF6", border: "1.5px solid #171512", borderRadius: "16px", fontSize: "12px" }}>
               <strong>My File v3.6.0</strong>
               <p style={{ color: "#625D55", marginTop: "6px" }}>Smart Android File Manager · com.ikykalok.MyFile</p>
             </div>
@@ -668,7 +658,7 @@ export function InteractiveAppPreview() {
               justifyContent: "space-around",
               padding: "8px 10px",
               background: "#FFFCF6",
-              borderTop: "2.5px solid #171512",
+              borderTop: "1.5px solid #171512",
               flexShrink: 0,
             }}
           >
@@ -705,7 +695,7 @@ export function InteractiveAppPreview() {
                 width: "78%",
                 height: "100%",
                 background: "#FFF8EE",
-                borderRight: "3px solid #171512",
+                borderRight: "1.5px solid #171512",
                 padding: "16px 12px",
                 display: "flex",
                 flexDirection: "column",
@@ -736,7 +726,7 @@ export function InteractiveAppPreview() {
                   style={{
                     padding: "9px 12px",
                     borderRadius: "12px",
-                    border: "2px solid #171512",
+                    border: "1.5px solid #171512",
                     background: screen === target ? "#FFF09A" : "#FFFCF6",
                     textAlign: "left",
                     fontSize: "12px",
@@ -785,7 +775,7 @@ export function InteractiveAppPreview() {
                       flex: 1,
                       padding: "8px",
                       borderRadius: "10px",
-                      border: "2px solid #171512",
+                      border: "1.5px solid #171512",
                       background: viewMode === m ? "#FFF09A" : "#FFFFFF",
                       fontSize: "11px",
                       fontWeight: 800,
@@ -806,7 +796,7 @@ export function InteractiveAppPreview() {
                       flex: 1,
                       padding: "8px",
                       borderRadius: "10px",
-                      border: "2px solid #171512",
+                      border: "1.5px solid #171512",
                       background: sortBy === s ? "#E9DDFB" : "#FFFFFF",
                       fontSize: "11px",
                       fontWeight: 800,
@@ -846,7 +836,7 @@ export function InteractiveAppPreview() {
                 style={{
                   background: "#FFF09A",
                   color: "#171512",
-                  border: "2px solid #171512",
+                  border: "1.5px solid #171512",
                   borderRadius: "99px",
                   padding: "4px 12px",
                   fontSize: "11px",

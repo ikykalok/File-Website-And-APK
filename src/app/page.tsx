@@ -14,8 +14,7 @@ const InteractiveAppPreview = dynamic(
         style={{
           height: "600px",
           background: "#FFF8EE",
-          border: "3px solid #171512",
-          boxShadow: "6px 6px 0px #171512",
+          border: "1.5px solid #171512",
           borderRadius: "34px",
           display: "grid",
           placeItems: "center",
@@ -290,8 +289,7 @@ function Logo() {
           height: "40px",
           objectFit: "contain",
           borderRadius: "12px",
-          border: "2.5px solid #171512",
-          boxShadow: "3px 3px 0px #171512",
+          border: "1.5px solid #171512",
           flexShrink: 0,
         }}
       />
