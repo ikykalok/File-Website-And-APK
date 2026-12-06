@@ -452,6 +452,9 @@ export default function Home() {
             <a href="#open-source" onClick={() => setMenuOpen(false)}>
               Open source
             </a>
+            <Link href="/blog" onClick={() => setMenuOpen(false)}>
+              Blog
+            </Link>
           </div>
           <div className="nav-actions">
             <a
@@ -850,6 +853,7 @@ export default function Home() {
                 Download
               </a>
               <a href="#faq">FAQ</a>
+              <Link href="/blog">Blog</Link>
             </div>
             <div>
               <strong>Project</strong>
