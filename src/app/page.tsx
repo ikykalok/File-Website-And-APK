@@ -449,12 +449,12 @@ export default function Home() {
             <a href="#faq" onClick={() => setMenuOpen(false)}>
               FAQ
             </a>
-            <a href="#open-source" onClick={() => setMenuOpen(false)}>
-              Open source
-            </a>
             <Link href="/blog" onClick={() => setMenuOpen(false)}>
               Blog
             </Link>
+            <a href="#open-source" onClick={() => setMenuOpen(false)}>
+              Open source
+            </a>
           </div>
           <div className="nav-actions">
             <a
@@ -849,11 +849,11 @@ export default function Home() {
             <div>
               <strong>Product</strong>
               <a href="#features">Features</a>
+              <Link href="/blog">Blog</Link>
               <a href={stats.apkDownloadUrl} target="_blank" rel="noopener noreferrer">
                 Download
               </a>
               <a href="#faq">FAQ</a>
-              <Link href="/blog">Blog</Link>
             </div>
             <div>
               <strong>Project</strong>

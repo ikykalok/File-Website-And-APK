@@ -494,3 +494,14 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+.blog-prose h2 { font-size: 24px; font-weight: 800; margin: 28px 0 12px; letter-spacing: -0.5px; }
+.blog-prose h3 { font-size: 19px; font-weight: 700; margin: 22px 0 8px; }
+.blog-prose p { margin: 0 0 16px; color: var(--ink); }
+.blog-prose ul, .blog-prose ol { margin: 0 0 18px; padding-left: 22px; display: grid; gap: 6px; }
+.blog-prose a { color: var(--ink); text-decoration: underline; font-weight: 600; }
+.blog-prose code { background: var(--yellow); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ink); font-size: 14px; }
+.blog-prose table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+.blog-prose th, .blog-prose td { border: 1.5px solid var(--ink); padding: 10px 12px; text-align: left; }
+.blog-prose th { background: var(--yellow); font-weight: 800; }
+.blog-prose blockquote { margin: 20px 0; padding: 14px 18px; background: var(--lavender); border: 1.5px solid var(--ink); border-radius: 14px; font-size: 15px; }
