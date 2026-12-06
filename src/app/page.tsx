@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { AboutSupportSection } from "@/components/AboutSupportSection";
 
 const InteractiveAppPreview = dynamic(
   () => import("@/components/InteractiveAppPreview").then((m) => m.InteractiveAppPreview),
@@ -811,6 +812,8 @@ export default function Home() {
               alt="My File"
               width={60}
               height={60}
+              loading="lazy"
+              decoding="async"
               style={{ width: "100%", height: "100%", objectFit: "contain" }}
             />
           </span>
@@ -834,6 +837,11 @@ export default function Home() {
           </small>
         </div>
       </section>
+
+      <AboutSupportSection
+        apkDownloadUrl={stats.apkDownloadUrl}
+        latestVersion={stats.latestVersion}
+      />
 
       <footer>
         <div className="footer-main">
