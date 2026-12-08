@@ -32,7 +32,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "ikykalok" }],
   icons: {
-    icon: "/assets/my-file-logo.png",
+    icon: "/assets/my-file-logo.png?v=2",
+    apple: "/apple-touch-icon.png?v=2",
   },
   openGraph: {
     title: "My File – A calmer way to manage files",
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/my-file-logo.png",
+        url: "/assets/my-file-logo.png?v=2",
         alt: "My File Logo",
       },
     ],
@@ -57,7 +58,7 @@ export default function RootLayout({
     <html lang="en" className={`${dmSans.variable} ${manrope.variable}`}>
       <head>
         <meta name="google-site-verification" content="BQG2E0gZRTYryhlahERNnxLeAIhrwHBfakrwGf5gavo" />
-        <link rel="icon" type="image/png" href="/assets/my-file-logo.png" />
+        <link rel="icon" type="image/png" href="/assets/my-file-logo.png?v=2" />
       </head>
       <body>{children}</body>
     </html>

@@ -281,7 +281,7 @@ function Logo() {
   return (
     <a className="brand" href="#top" aria-label="My File home">
       <img
-        src="/assets/my-file-logo.png"
+        src="/assets/my-file-logo.png?v=2"
         alt="My File"
         width={40}
         height={40}
@@ -808,7 +808,7 @@ export default function Home() {
           <div className="download-orb orb-right" />
           <span className="download-logo" style={{ overflow: "hidden", padding: 0 }}>
             <img
-              src="/assets/my-file-logo.png"
+              src="/assets/my-file-logo.png?v=2"
               alt="My File"
               width={60}
               height={60}
