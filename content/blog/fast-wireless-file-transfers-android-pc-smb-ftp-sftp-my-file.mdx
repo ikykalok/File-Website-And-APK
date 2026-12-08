@@ -1,0 +1,112 @@
+---
+title: "Fast Wireless File Transfers Between Android and PC Using SMB, FTP, and SFTP in My File"
+slug: "fast-wireless-file-transfers-android-pc-smb-ftp-sftp-my-file"
+description: "Complete guide to transferring files wirelessly between Android and Windows, macOS, or Linux using SMB, FTP, and SFTP in My File—no USB cable required."
+date: "2026-12-08"
+updatedAt: "2026-12-08"
+category: "PC File Transfer"
+tags: ["My File", "SMB", "FTP", "SFTP", "Wi-Fi File Transfer", "Android to PC"]
+author: "My File Team"
+readingTime: "22 min read"
+featured: true
+faqs:
+  - question: "What network protocols does My File support for PC transfers?"
+    answer: "My File supports SMB (Windows/macOS shared folders), FTP, SFTP (encrypted SSH file transfer), and WebDAV over your local Wi-Fi network."
+  - question: "Which protocol should I use: SMB, FTP, or SFTP?"
+    answer: "Use SMB for easy access to Windows or macOS shared folders, SFTP for encrypted transfers with Linux/macOS or SSH servers, and FTP for quick local network transfers."
+  - question: "Do I need a USB cable to transfer large videos from Android to PC?"
+    answer: "No. With My File's Remote network tools, you can transfer photos, 4K videos, and entire folders over your local Wi-Fi network without a USB cable."
+  - question: "Are my files uploaded to the internet during SMB or SFTP transfers?"
+    answer: "No. Local Wi-Fi transfers stay entirely within your home or office router network and never touch external cloud servers."
+---
+
+Plugging an Android phone into a Windows PC or Mac with a USB cable often feels harder than it should be. Sometimes Windows fails to recognize MTP mode, sometimes the cable is charge-only, and sometimes macOS requires extra third-party utilities just to browse your phone's folders.
+
+With **My File**, you can skip the USB cable entirely. Using built-in support for **SMB, FTP, SFTP, and WebDAV**, My File lets you transfer photos, 4K videos, documents, and entire project folders directly between your Android device and your PC over your local Wi-Fi network.
+
+In this guide, we will explain how each protocol works, when to choose SMB vs. FTP vs. SFTP, how to set up your connection step by step, and how to get the fastest possible transfer speeds.
+
+## Why Wireless Local Transfers Beat USB Cables and Public Cloud
+
+When moving files between your phone and computer, you have three options: USB cables, public cloud uploads, or local network transfers. Local network transfers with My File offer major advantages:
+
+- **Zero Cloud Bandwidth**: Sending a 4 GB video over Google Drive means uploading 4 GB to the internet and downloading 4 GB back down. Over local Wi-Fi, the data goes straight from your phone to your PC through your router.
+- **Complete Privacy**: Your files never leave your local network. There is no third-party server involved.
+- **No Cable Hassles**: No broken MTP drivers, no loose USB ports, and no need to sit next to your desk while files copy.
+
+## Choosing the Right Protocol: SMB vs. FTP vs. SFTP
+
+My File supports all three major local network protocols so you can pick the best fit for your setup:
+
+### 1. SMB (Server Message Block) — Best for Windows & macOS Shared Folders
+
+SMB is the native file-sharing protocol built into Windows 10/11, macOS, and most home NAS devices (like Synology or QNAP).
+
+- **When to use it**: You want to browse a shared folder on your Windows PC or Mac directly from your Android phone.
+- **Pros**: Native OS support, no extra server software needed on Windows/Mac, fast local speeds.
+
+### 2. SFTP (SSH File Transfer Protocol) — Best for Security & Linux/macOS
+
+SFTP runs over SSH, encrypting both your login credentials and every byte of file data.
+
+- **When to use it**: You are connecting to a Linux machine, a Mac with Remote Login enabled, or an OpenSSH server on Windows, and you want end-to-end encryption.
+- **Pros**: Strong encryption, reliable for large transfers, works great on both local networks and VPNs.
+
+### 3. FTP (File Transfer Protocol) — Best for Simplicity & Legacy Devices
+
+FTP is a lightweight, widely supported protocol for quick transfers on trusted home networks.
+
+- **When to use it**: You are running a local FTP server on your PC or router and want minimal setup overhead.
+- **Pros**: Very fast on local Wi-Fi, supported by virtually every desktop file client (like FileZilla).
+- **Note**: Standard FTP is unencrypted, so use it only on trusted private Wi-Fi networks—never on public Wi-Fi.
+
+## Step-by-Step: Connecting to a Windows Shared Folder via SMB
+
+1. **On your Windows PC**:
+   - Right-click the folder you want to share (e.g., `PhoneTransfers`) and select **Properties**.
+   - Open the **Sharing** tab and click **Share...** (or **Advanced Sharing**).
+   - Grant read/write access to your Windows user account.
+   - Note your PC's local IP address (open Command Prompt and run `ipconfig` to find the IPv4 address, such as `192.168.1.45`).
+2. **In My File on Android**:
+   - Open **My File** and tap **Remote** (from the Home Dashboard or Navigation Drawer).
+   - Tap **Add Connection** and select **SMB**.
+   - Enter your PC's **IP address** (e.g., `192.168.1.45`).
+   - Enter your Windows **username** and **password**.
+   - Tap **Save / Connect**.
+3. **Transferring Files**:
+   - Browse your PC's shared folder right inside My File.
+   - Copy or move photos, videos, or documents between **Internal Storage** and your **SMB share** just like local folders.
+
+## Step-by-Step: Connecting via SFTP or FTP
+
+1. **On your PC or Server**:
+   - Ensure your SSH/SFTP server (built into Linux, macOS via *System Settings > Sharing > Remote Login*, or Windows OpenSSH) or FTP server is running.
+   - Note the local IP address and port (default is `22` for SFTP, `21` for FTP).
+2. **In My File on Android**:
+   - Open **Remote** and tap **Add Connection**.
+   - Select **SFTP** or **FTP**.
+   - Enter the **Host/IP**, **Port**, **Username**, and **Password**.
+   - Tap **Connect**.
+
+## Tips for Maximum Wi-Fi Transfer Speed
+
+If you are moving gigabytes of 4K video or entire photo libraries, a few simple tweaks can double or triple your transfer speed:
+
+- **Use 5 GHz or Wi-Fi 6**: Make sure your phone is connected to your router's 5 GHz band rather than 2.4 GHz.
+- **Connect your PC via Ethernet**: If your desktop or laptop is plugged into the router with an Ethernet cable, your phone gets the full wireless bandwidth without sharing airtime.
+- **Stay close to the router**: Walls and distance reduce Wi-Fi throughput.
+- **Batch your transfers**: Use **Multi-Select** in My File to copy a whole folder at once rather than transferring files one by one.
+
+## Frequently Asked Questions
+
+### What network protocols does My File support for PC transfers?
+My File supports SMB (Windows/macOS shared folders), FTP, SFTP (encrypted SSH file transfer), and WebDAV over your local Wi-Fi network.
+
+### Which protocol should I use: SMB, FTP, or SFTP?
+Use SMB for easy access to Windows or macOS shared folders, SFTP for encrypted transfers with Linux/macOS or SSH servers, and FTP for quick local network transfers.
+
+### Do I need a USB cable to transfer large videos from Android to PC?
+No. With My File's Remote network tools, you can transfer photos, 4K videos, and entire folders over your local Wi-Fi network without a USB cable.
+
+### Are my files uploaded to the internet during SMB or SFTP transfers?
+No. Local Wi-Fi transfers stay entirely within your home or office router network and never touch external cloud servers.

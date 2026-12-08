@@ -1,0 +1,134 @@
+---
+title: "Connecting Google Drive, Dropbox, OneDrive, and WebDAV in My File: Complete Guide"
+slug: "connecting-google-drive-dropbox-onedrive-webdav-in-my-file"
+description: "Learn how to connect Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, Yandex, and WebDAV in My File to browse, move, and organize cloud and local files in one workspace."
+date: "2026-12-08"
+updatedAt: "2026-12-08"
+category: "My File Guides"
+tags: ["My File", "Cloud Storage", "Google Drive", "Dropbox", "OneDrive", "WebDAV", "Nextcloud"]
+author: "My File Team"
+readingTime: "22 min read"
+featured: true
+faqs:
+  - question: "Which cloud storage services does My File support?"
+    answer: "My File supports Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex, as well as WebDAV servers."
+  - question: "Can I move files directly between my phone and cloud storage in My File?"
+    answer: "Yes. Once connected, you can browse your cloud folders alongside local and SD card storage, copy or move files between them, and organize everything from one interface."
+  - question: "Does My File require me to create a My File account to use cloud connections?"
+    answer: "No. My File does not require a My File account. You authenticate directly with your chosen cloud provider or WebDAV server."
+  - question: "What is WebDAV used for in My File?"
+    answer: "WebDAV lets you connect self-hosted clouds, NAS devices, Nextcloud instances, or private web servers directly to My File using standard HTTP/HTTPS credentials."
+---
+
+Most Android users do not keep all their files in one place. Your camera photos might live on your phone's internal storage, your work spreadsheets might sit in Google Drive, your design assets in Dropbox, your Microsoft Office documents in OneDrive, and your personal archive on a self-hosted Nextcloud or WebDAV server.
+
+Jumping between five different cloud apps just to find one PDF—or downloading a file from Drive only to re-upload it to OneDrive—turns simple tasks into a frustrating maze.
+
+**My File** brings your cloud storage into the same calm, unified workspace as your local and SD card files. With built-in support for **Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, Yandex, and WebDAV**, you can browse, organize, copy, and move files across all your storage locations without switching apps.
+
+In this complete guide, we will walk through how cloud integration works in My File, how to connect each provider, practical cross-cloud workflows, and best practices for keeping your data organized and secure.
+
+## Why Manage Cloud Storage Inside My File?
+
+Using dedicated cloud apps works fine when you only need to view a single file inside one service. The moment you need to **move files between local storage and the cloud**, **organize folders across multiple accounts**, or **preview different file types**, separate apps fall short:
+
+1. **One Unified Interface**: Instead of learning seven different app layouts, you use the same familiar My File toolbar, list/grid views, sorting options, and multi-select actions everywhere.
+2. **Direct Local-to-Cloud Transfers**: Copy a folder of scanned receipts from Internal Storage straight into Google Drive or Nextcloud without intermediate steps.
+3. **Cross-Cloud Organization**: Move project files from Dropbox to OneDrive or archive old Google Drive folders onto your SD card in a single workflow.
+4. **No Extra Account Required**: My File never asks you to sign up for a My File account or route your credentials through a third-party middleman.
+
+## Supported Cloud Services in My File
+
+My File supports a wide range of mainstream and privacy-focused cloud providers:
+
+- **Google Drive**: Ideal for Android backups, shared team folders, Docs/Sheets exports, and everyday personal storage.
+- **Dropbox**: Popular for creative workflows, client deliverables, and cross-platform desktop syncing.
+- **OneDrive**: Tightly integrated with Windows 11 and Microsoft 365 documents.
+- **Box**: Widely used in enterprise and academic environments for structured document sharing.
+- **Nextcloud**: The leading open-source, self-hosted cloud platform for users who want full control over their server.
+- **pCloud**: Known for lifetime storage plans and media-friendly cloud folders.
+- **Yandex Disk**: Convenient for users with existing Yandex ecosystems.
+- **WebDAV**: A universal open standard supported by Synology NAS, QNAP, ownCloud, Nextcloud, and many private web servers.
+
+## How to Connect a Cloud Account in My File
+
+Connecting a cloud service takes less than a minute:
+
+1. Open **My File** on your Android device.
+2. Open the **Navigation Drawer** (or tap the **Cloud** card on the Home Dashboard).
+3. Tap **Add Cloud** (or the `+` button).
+4. Choose your provider from the list: **Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, Yandex, or WebDAV**.
+5. **For OAuth providers** (Google Drive, Dropbox, OneDrive, Box, pCloud, Yandex):
+   - Sign in through the provider's official login screen.
+   - Grant My File permission to access your files.
+   - You are returned to My File, where your cloud drive appears as a browsable location.
+6. **For Nextcloud or WebDAV**:
+   - Enter your server URL (always prefer `https://` for encrypted connections).
+   - Enter your username and password (or app-specific password if two-factor authentication is enabled).
+   - Optionally give the connection a friendly display name (e.g., `Home NAS` or `Work Nextcloud`).
+   - Tap **Connect** to verify and mount the drive.
+
+Once connected, your cloud storage appears right alongside Internal Storage and your SD card.
+
+## Everyday Cloud Workflows You Can Do in My File
+
+### 1. Backing Up Important Local Folders to the Cloud
+
+Before traveling, updating your OS, or factory-resetting your phone, you can back up critical folders—such as `Documents`, `Downloads`, or `DCIM/Camera`—directly to Google Drive, OneDrive, or Nextcloud:
+
+1. Open **Internal Storage** and navigate to the folder you want to back up.
+2. Long-press to enable **Multi-Select** and choose the files or folders.
+3. Tap **Copy** (keep the local copy) or **Move** (free up local space).
+4. Navigate to **Cloud**, open your target provider, and choose or create a destination folder (e.g., `Phone Backup 2026`).
+5. Tap **Paste** and let My File transfer the files.
+
+### 2. Freeing Up Phone Storage Without Losing Access
+
+If your Android phone is running low on space, combine [My File Storage Analysis](/blog/how-to-use-my-file-storage-analysis-find-large-duplicate-files) with cloud offloading:
+
+- Sort your **Videos** or **Downloads** by **Size**.
+- Select large, rarely needed videos or archived ZIP files.
+- **Move** them to your cloud drive (such as pCloud, Google Drive, or Nextcloud).
+- Once the transfer completes, the files are safely stored in the cloud and removed from your local storage.
+
+### 3. Accessing Work Documents on the Go
+
+When you are away from your laptop, you can browse your OneDrive or Dropbox folders in My File, sort by **Date** to find the latest draft, and open PDFs, text files, or images directly using My File's built-in viewers.
+
+### 4. Connecting a Self-Hosted Nextcloud or NAS via WebDAV
+
+For privacy-conscious users who run a home NAS or self-hosted Nextcloud server, WebDAV is one of the cleanest ways to access your files from anywhere:
+
+- Use an **app-specific password** generated in your Nextcloud security settings rather than your main account password.
+- Always use **HTTPS** so your credentials and file transfers are encrypted in transit.
+- Combine WebDAV for remote access with [SMB/FTP/SFTP](/blog/fast-wireless-file-transfers-android-pc-smb-ftp-sftp-my-file) when you are at home on local Wi-Fi for maximum transfer speed.
+
+## Managing Multiple Cloud Accounts Cleanly
+
+If you connect more than one cloud service, a few simple habits keep everything effortless:
+
+- **Name your connections clearly**: If you have two Google Drive or WebDAV accounts, label them clearly (e.g., `Personal Drive` vs. `Work Nextcloud`).
+- **Use consistent folder structures**: Mirror your local folder structure (`Work`, `Personal`, `Receipts`, `Projects`) in your cloud drives so you always know where to look.
+- **Check file sizes before mobile transfers**: When moving large videos over cellular data, wait until you are on Wi-Fi to avoid unexpected mobile data charges.
+
+## Privacy and Security for Cloud Connections
+
+My File is built with a **Private by Design** philosophy:
+
+- **Direct Authentication**: OAuth tokens and WebDAV credentials are stored locally on your device—never on external My File servers.
+- **No Tracking or Data Resale**: My File does not log which cloud files you open, rename, or transfer.
+- **Easy Removal**: You can disconnect any cloud account at any time from the Cloud screen or Settings.
+
+## Frequently Asked Questions
+
+### Which cloud storage services does My File support?
+My File supports Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex, as well as WebDAV servers.
+
+### Can I move files directly between my phone and cloud storage in My File?
+Yes. Once connected, you can browse your cloud folders alongside local and SD card storage, copy or move files between them, and organize everything from one interface.
+
+### Does My File require me to create a My File account to use cloud connections?
+No. My File does not require a My File account. You authenticate directly with your chosen cloud provider or WebDAV server.
+
+### What is WebDAV used for in My File?
+WebDAV lets you connect self-hosted clouds, NAS devices, Nextcloud instances, or private web servers directly to My File using standard HTTP/HTTPS credentials.
