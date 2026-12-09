@@ -67,7 +67,10 @@ export default function DonatePage() {
   }, []);
 
   return (
-    <div className="donate-wrapper">
+    <main className="donate-wrapper">
+      <h1 style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0,0,0,0)" }}>
+        Support My File Development
+      </h1>
       <div className="card">
         <p>Taking you to the support page...</p>
 
@@ -78,10 +81,10 @@ export default function DonatePage() {
           Redirecting in <span id="countdown">5</span>s...
         </div>
 
-        <button id="skip-btn" className="btn btn-primary ripple">
+        <button id="skip-btn" type="button" className="btn btn-primary ripple">
           Skip
         </button>
       </div>
-    </div>
+    </main>
   );
 }

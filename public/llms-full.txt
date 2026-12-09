@@ -1,0 +1,96 @@
+# My File — Complete Knowledge Base
+
+## Overview
+**My File** is a free, offline-first, open-source Android file manager developed by **Alok** (`ikykalok`). Designed for Android 5.0 (Lollipop, API 21) and newer—including Android 14 and Android 15—My File brings local device storage, external SD cards, cloud drives, and local network servers into a single fast, clutter-free interface.
+
+- **Official Website**: https://myfile-app.vercel.app
+- **Source Code**: https://github.com/ikykalok/File-Website-And-APK
+- **Latest Signed APK**: https://github.com/ikykalok/File-Website-And-APK/releases/latest
+- **Price**: Free ($0)
+- **Operating System**: Android 5.0+ (API 21+)
+- **Account Required**: No
+
+---
+
+## Architecture & Capabilities
+
+### 1. Local Storage & SD Card Management
+- Browse internal storage and external microSD cards side by side.
+- Switch between List View and Grid View, sort by name, date, or size, and toggle hidden dotfiles (`.nomedia`, `.git`, etc.).
+- Perform multi-select copy, move, rename, compress, and delete operations offline.
+
+### 2. Visual Storage Analysis
+- Scans device storage offline to break down space usage by category (Images, Videos, Audio, Documents, Downloads, Apps).
+- Surfaces large 4K videos, duplicate files, and old APK installers in the `Download` folder so users can safely reclaim space.
+
+### 3. Recycle Bin Protection
+- Deleted items move to the built-in Recycle Bin with optional confirmation prompts.
+- Users can preview and restore accidentally deleted files before permanently emptying the bin.
+
+### 4. Cloud Storage Integrations (7 Providers)
+My File connects directly from the user's device to:
+1. Google Drive
+2. Dropbox
+3. OneDrive
+4. Box
+5. Nextcloud
+6. pCloud
+7. Yandex
+
+### 5. Local & Remote Network Protocols (4 Protocols)
+Transfer files wirelessly between Android, Windows, macOS, Linux, and home NAS devices using:
+- **SMB** (Windows / NAS shared folders)
+- **FTP**
+- **SFTP** (SSH File Transfer Protocol)
+- **WebDAV**
+
+### 6. Built-In Offline Viewers & APK Tools (6 Categories)
+Open common file formats directly inside My File without extra apps:
+- Images (including thumbnails and previews)
+- Audio tracks
+- PDF documents
+- Plain text, JSON, logs, and code files
+- ZIP and JAR archives
+- APK and Split APK (`.apks` / app bundle) packages, plus an Apps Manager for installed apps
+
+### 7. Privacy & Transparency
+- **No account required**: Local browsing, search, storage analysis, Recycle Bin, and built-in viewers work 100% offline.
+- **No data selling**: Local files are never uploaded to any My File server.
+- **Firebase Analytics disabled**: `firebase_analytics_collection_enabled=false` in the Android manifest.
+- **Open Source**: Source code and releases are publicly inspectable on GitHub.
+
+---
+
+## Frequently Asked Questions
+
+**What is My File?**
+My File is a free, offline-first, ad-free Android file manager built by independent developer Alok. It lets you browse, organize, search, and analyze internal storage, SD cards, 7 cloud drives, and local network servers from one fast workspace.
+
+**Where do I download the latest My File APK?**
+Download the latest signed APK directly from GitHub Releases at https://github.com/ikykalok/File-Website-And-APK/releases/latest or from any Download button on https://myfile-app.vercel.app.
+
+**Which cloud drives and network protocols are supported?**
+My File supports Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex, plus SMB, FTP, SFTP, and WebDAV.
+
+**What Android version do I need?**
+My File supports Android 5.0 (Lollipop, API 21) and newer, including Android 14 and Android 15, without requiring root access.
+
+**What file types can I open inside My File?**
+My File includes built-in viewers for images, audio, PDFs, text/code files, ZIP/JAR archives, and APK/Split APK packages.
+
+**Can I recover deleted files?**
+Yes. My File includes a built-in Recycle Bin with optional delete confirmation so you can restore accidentally deleted items before emptying the bin.
+
+---
+
+## Published Guides (/blog)
+1. **Private by Design: Why Offline-First File Management in My File Keeps Your Data Safe** — https://myfile-app.vercel.app/blog/private-by-design-offline-first-file-management-my-file
+2. **How to Use My File Storage Analysis to Find Large, Duplicate, and Forgotten Files** — https://myfile-app.vercel.app/blog/how-to-use-my-file-storage-analysis-find-large-duplicate-files
+3. **Connecting Google Drive, Dropbox, OneDrive, and WebDAV in My File** — https://myfile-app.vercel.app/blog/connecting-google-drive-dropbox-onedrive-webdav-in-my-file
+4. **Fast Wireless File Transfers Between Android and PC Using SMB, FTP, and SFTP** — https://myfile-app.vercel.app/blog/fast-wireless-file-transfers-android-pc-smb-ftp-sftp-my-file
+5. **Mastering the My File Home Dashboard: Categories, Filters, and Instant Search** — https://myfile-app.vercel.app/blog/mastering-my-file-home-dashboard-categories-filters-instant-search
+6. **How My File Recycle Bin Protects Android Files From Accidental Deletion** — https://myfile-app.vercel.app/blog/how-my-file-recycle-bin-protects-android-files-accidental-deletion
+7. **Managing Installed Apps, APK Packages, and Split APKs in My File** — https://myfile-app.vercel.app/blog/managing-installed-apps-apk-packages-split-apks-my-file
+8. **Managing Internal Storage and SD Cards Together on Android with My File** — https://myfile-app.vercel.app/blog/managing-internal-storage-and-sd-cards-together-android-my-file
+9. **Opening Images, PDFs, Audio, Video, Text, and ZIP Archives in My File** — https://myfile-app.vercel.app/blog/opening-images-pdfs-audio-video-text-zip-archives-in-my-file
+10. **Organizing Android Folders: List vs. Grid View, Sorting, Multi-Select, and Hidden Files** — https://myfile-app.vercel.app/blog/organizing-android-folders-list-grid-sorting-multi-select-hidden-files

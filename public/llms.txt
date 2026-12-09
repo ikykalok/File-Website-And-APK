@@ -1,0 +1,35 @@
+# My File
+
+> My File is a free, offline-first, open-source Android file manager built by independent developer Alok (ikykalok). It unifies internal storage, external SD cards, 7 cloud drives, and 4 network protocols (SMB, FTP, SFTP, WebDAV) in one fast, private workspace for Android 5.0+.
+
+- Website: https://myfile-app.vercel.app
+- Latest APK Download: https://github.com/ikykalok/File-Website-And-APK/releases/latest
+- GitHub Repository: https://github.com/ikykalok/File-Website-And-APK
+- Developer: Alok (https://github.com/ikykalok)
+
+## Core Features
+- **Local & SD Card Management**: Browse, copy, move, batch-rename, sort, and multi-select files across internal storage and external SD cards.
+- **Storage Analysis**: Visual insights to identify large videos, duplicate media, and forgotten downloads.
+- **Recycle Bin**: Recover accidentally deleted files before permanently emptying the bin.
+- **7 Cloud Drives**: Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex.
+- **4 Network Protocols**: SMB, FTP, SFTP, and WebDAV for wireless PC and NAS file transfers.
+- **6 Built-in Offline Viewers**: Images, Audio, PDF, Text/Code, ZIP/JAR archives, and APK/Split APK packages.
+- **Private by Design**: No account required, offline-first local operations, and no data selling.
+
+## Key Pages
+- [Home & Interactive 23-Screen Preview](https://myfile-app.vercel.app/)
+- [Blog & Android File Guides](https://myfile-app.vercel.app/blog)
+- [Privacy Policy](https://myfile-app.vercel.app/privacy)
+- [Terms & Conditions](https://myfile-app.vercel.app/terms)
+
+## Pillar Guides
+- [Private by Design: Offline-First File Management](https://myfile-app.vercel.app/blog/private-by-design-offline-first-file-management-my-file)
+- [How to Use My File Storage Analysis](https://myfile-app.vercel.app/blog/how-to-use-my-file-storage-analysis-find-large-duplicate-files)
+- [Connecting Google Drive, Dropbox, OneDrive & WebDAV](https://myfile-app.vercel.app/blog/connecting-google-drive-dropbox-onedrive-webdav-in-my-file)
+- [Fast Wireless File Transfers (SMB, FTP, SFTP)](https://myfile-app.vercel.app/blog/fast-wireless-file-transfers-android-pc-smb-ftp-sftp-my-file)
+- [Mastering My File Home Dashboard & Instant Search](https://myfile-app.vercel.app/blog/mastering-my-file-home-dashboard-categories-filters-instant-search)
+- [How My File Recycle Bin Protects Android Files](https://myfile-app.vercel.app/blog/how-my-file-recycle-bin-protects-android-files-accidental-deletion)
+- [Managing Installed Apps, APKs & Split APKs](https://myfile-app.vercel.app/blog/managing-installed-apps-apk-packages-split-apks-my-file)
+- [Managing Internal Storage & SD Cards Together](https://myfile-app.vercel.app/blog/managing-internal-storage-and-sd-cards-together-android-my-file)
+- [Opening Images, PDFs, Audio, Video, Text & ZIP Archives](https://myfile-app.vercel.app/blog/opening-images-pdfs-audio-video-text-zip-archives-in-my-file)
+- [Organizing Android Folders: List/Grid, Sorting & Hidden Files](https://myfile-app.vercel.app/blog/organizing-android-folders-list-grid-sorting-multi-select-hidden-files)

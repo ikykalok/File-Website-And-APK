@@ -2,9 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - My File",
+  title: "Privacy Policy — My File Offline Android File Manager",
   description:
-    "Privacy Policy for My File Android File Manager. Learn how device storage, permissions, cloud integrations, and data are handled.",
+    "Read the My File Privacy Policy. Learn how Android storage permissions, local files, cloud integrations, and app preferences are handled on your device.",
+  alternates: {
+    canonical: "/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy — My File Offline Android File Manager",
+    description:
+      "Learn how My File handles Android device storage permissions, cloud integrations, and local preferences.",
+    url: "/privacy",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Privacy Policy — My File Android File Manager",
+    description:
+      "Learn how My File handles Android device storage permissions, cloud integrations, and local preferences.",
+  },
 };
 
 export default function PrivacyPage() {

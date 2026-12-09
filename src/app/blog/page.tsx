@@ -2,16 +2,37 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPostsMeta } from "@/lib/blog";
 import { BlogIndexClient } from "@/components/BlogIndexClient";
+import { DEVELOPER, SITE_LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "My File Blog – Android Storage, File Management & Transfer Guides",
+  title: "My File Blog — Android Storage, File & Transfer Guides",
   description:
-    "Practical, step-by-step guides on Android storage cleanup, file management, Wi-Fi PC transfers, file formats, privacy, and My File tutorials.",
+    "Step-by-step Android file management guides: storage cleanup, Wi-Fi PC transfers via SMB/FTP, APK safety, privacy, and My File tutorials.",
+  alternates: {
+    canonical: "/blog",
+  },
   openGraph: {
-    title: "My File Blog – Android Storage & File Management Guides",
+    title: "My File Blog — Android Storage, File & Transfer Guides",
     description:
-      "Practical, step-by-step guides on Android storage cleanup, file management, Wi-Fi PC transfers, and My File tutorials.",
+      "Step-by-step Android file management guides: storage cleanup, Wi-Fi PC transfers via SMB/FTP, APK safety, privacy, and My File tutorials.",
+    url: "/blog",
+    siteName: SITE_NAME,
     type: "website",
+    images: [
+      {
+        url: SITE_LOGO_URL,
+        width: 512,
+        height: 512,
+        alt: "My File Blog",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "My File Blog — Android Storage, File & Transfer Guides",
+    description:
+      "Step-by-step Android file management guides: storage cleanup, Wi-Fi PC transfers via SMB/FTP, APK safety, and My File tutorials.",
+    images: [SITE_LOGO_URL],
   },
 };
 
@@ -19,20 +40,55 @@ export default function BlogIndexPage() {
   const posts = getAllPostsMeta();
   const categories = Array.from(new Set(posts.map((p) => p.category)));
 
-  const collectionSchema = {
+  const schemaGraph = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "My File Blog",
-    description:
-      "Android storage cleanup, file management, Wi-Fi file transfer, and My File guides.",
-    numberOfItems: posts.length,
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/blog#webpage`,
+        url: `${SITE_URL}/blog`,
+        name: "My File Blog — Android Storage, File & Transfer Guides",
+        description:
+          "Step-by-step Android file management guides covering storage cleanup, Wi-Fi PC transfers, APK safety, privacy, and My File workflows.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": `${SITE_URL}/blog#blog` },
+      },
+      {
+        "@type": "Blog",
+        "@id": `${SITE_URL}/blog#blog`,
+        url: `${SITE_URL}/blog`,
+        name: "My File Blog",
+        description:
+          "Practical Android storage cleanup, offline file management, and Wi-Fi PC transfer guides.",
+        publisher: {
+          "@type": "Person",
+          name: DEVELOPER.name,
+          url: DEVELOPER.githubUrl,
+        },
+        blogPost: posts.map((post) => ({
+          "@type": "BlogPosting",
+          headline: post.title,
+          url: `${SITE_URL}/blog/${post.slug}`,
+          datePublished: post.date,
+          dateModified: post.updatedAt,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/blog#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+        ],
+      },
+    ],
   };
 
   return (
     <main className="section" style={{ paddingBlock: "48px 96px" }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
       />
 
       <div

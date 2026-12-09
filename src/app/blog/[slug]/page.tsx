@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/lib/blog";
 import { GITHUB_LATEST_RELEASE_FALLBACK } from "@/lib/github";
+import { DEVELOPER, SITE_LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
@@ -19,22 +20,38 @@ export async function generateMetadata({
   if (!post) {
     return { title: "Article Not Found - My File" };
   }
+  const canonicalPath = `/blog/${post.slug}`;
   return {
     title: `${post.title} | My File Blog`,
     description: post.description,
     keywords: post.tags,
+    authors: [{ name: post.author, url: DEVELOPER.githubUrl }],
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       title: post.title,
       description: post.description,
+      url: canonicalPath,
+      siteName: SITE_NAME,
       type: "article",
       publishedTime: post.date,
       modifiedTime: post.updatedAt,
       authors: [post.author],
+      images: [
+        {
+          url: SITE_LOGO_URL,
+          width: 512,
+          height: 512,
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: post.title,
       description: post.description,
+      images: [SITE_LOGO_URL],
     },
   };
 }
@@ -49,62 +66,76 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const related = getRelatedPosts(post, 6);
+  const postUrl = `${SITE_URL}/blog/${post.slug}`;
 
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    dateModified: post.updatedAt,
-    author: {
-      "@type": "Organization",
-      name: post.author,
+  const graphItems: Record<string, unknown>[] = [
+    {
+      "@type": "Article",
+      "@id": `${postUrl}#article`,
+      headline: post.title,
+      description: post.description,
+      datePublished: post.date,
+      dateModified: post.updatedAt,
+      image: SITE_LOGO_URL,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": postUrl,
+      },
+      author: {
+        "@type": "Person",
+        name: post.author === "My File Team" ? DEVELOPER.name : post.author,
+        url: DEVELOPER.githubUrl,
+        sameAs: [DEVELOPER.githubUrl, DEVELOPER.repoUrl, DEVELOPER.instagramUrl],
+      },
+      publisher: {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: SITE_LOGO_URL,
+        },
+      },
+      articleSection: post.category,
+      keywords: post.tags.join(", "),
     },
-  };
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${postUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+        { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+      ],
+    },
+  ];
 
-  const breadcrumbSchema = {
+  if (post.faqs.length > 0) {
+    graphItems.push({
+      "@type": "FAQPage",
+      "@id": `${postUrl}#faq`,
+      mainEntity: post.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.answer,
+        },
+      })),
+    });
+  }
+
+  const schemaGraph = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-      { "@type": "ListItem", position: 2, name: "Blog", item: "/blog" },
-      { "@type": "ListItem", position: 3, name: post.title, item: `/blog/${post.slug}` },
-    ],
+    "@graph": graphItems,
   };
-
-  const faqSchema =
-    post.faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: post.faqs.map((f) => ({
-            "@type": "Question",
-            name: f.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: f.answer,
-            },
-          })),
-        }
-      : null;
 
   return (
     <main className="section" style={{ maxWidth: "920px", paddingBlock: "48px 96px" }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      {faqSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      )}
 
       {/* Breadcrumbs */}
       <nav
@@ -234,7 +265,7 @@ export default async function BlogPostPage({
           rel="noopener noreferrer"
           style={{ background: "#FFFFFF" }}
         >
-          Download APK
+          Download Free APK
         </a>
       </section>
 
