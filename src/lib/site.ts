@@ -10,9 +10,7 @@ export const DEVELOPER = {
   name: "Alok",
   alternateName: "ikykalok",
   githubUrl: "https://github.com/ikykalok",
-  appRepoUrl: "https://github.com/ikykalok/File-App",
-  appReleasesUrl: "https://github.com/ikykalok/File-App/releases",
-  websiteRepoUrl: "https://github.com/ikykalok/File-Website",
+  repoUrl: "https://github.com/ikykalok/File-App",
   instagramUrl: "https://www.instagram.com/itsalok",
   buyMeACoffeeUrl: "https://buymeacoffee.com/ikyk",
 } as const;
@@ -26,7 +24,7 @@ export const HOME_FAQS: ReadonlyArray<{ question: string; answer: string }> = [
   {
     question: "Where do I download the latest My File APK?",
     answer:
-      "Tap any Download button on this website to get the latest signed APK directly from the official ikykalok/File-App GitHub Releases page. You can also inspect release notes and version history on GitHub before installing.",
+      "Tap any Download button on this website to get the latest signed APK directly from the official GitHub Releases page. You can also inspect the source code, release notes, and version history on GitHub before installing.",
   },
   {
     question: "Which cloud drives and network protocols are supported?",

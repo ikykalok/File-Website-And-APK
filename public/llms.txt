@@ -3,8 +3,8 @@
 > My File is a free, offline-first, open-source Android file manager built by independent developer Alok (ikykalok). It unifies internal storage, external SD cards, 7 cloud drives, and 4 network protocols (SMB, FTP, SFTP, WebDAV) in one fast, private workspace for Android 5.0+.
 
 - Website: https://myfile-app.vercel.app
-- Latest APK Download: https://github.com/ikykalok/File-App/releases
-- App GitHub Repository: https://github.com/ikykalok/File-App
+- Latest APK Download: https://github.com/ikykalok/File-App/releases/latest
+- GitHub Repository (Android App): https://github.com/ikykalok/File-App
 - Website Repository: https://github.com/ikykalok/File-Website
 - Developer: Alok (https://github.com/ikykalok)
 

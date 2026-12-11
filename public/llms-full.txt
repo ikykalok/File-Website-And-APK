@@ -4,9 +4,9 @@
 **My File** is a free, offline-first, open-source Android file manager developed by **Alok** (`ikykalok`). Designed for Android 5.0 (Lollipop, API 21) and newer—including Android 14 and Android 15—My File brings local device storage, external SD cards, cloud drives, and local network servers into a single fast, clutter-free interface.
 
 - **Official Website**: https://myfile-app.vercel.app
-- **App Source & Releases**: https://github.com/ikykalok/File-App
-- **Latest Signed APK**: https://github.com/ikykalok/File-App/releases
-- **Website Repository**: https://github.com/ikykalok/File-Website
+- **Android App Source Code**: https://github.com/ikykalok/File-App
+- **Website Source Code**: https://github.com/ikykalok/File-Website
+- **Latest Signed APK**: https://github.com/ikykalok/File-App/releases/latest
 - **Price**: Free ($0)
 - **Operating System**: Android 5.0+ (API 21+)
 - **Account Required**: No
@@ -68,7 +68,7 @@ Open common file formats directly inside My File without extra apps:
 My File is a free, offline-first, ad-free Android file manager built by independent developer Alok. It lets you browse, organize, search, and analyze internal storage, SD cards, 7 cloud drives, and local network servers from one fast workspace.
 
 **Where do I download the latest My File APK?**
-Download the latest signed APK directly from GitHub Releases at https://github.com/ikykalok/File-App/releases or from any Download button on https://myfile-app.vercel.app.
+Download the latest signed APK directly from GitHub Releases at https://github.com/ikykalok/File-App/releases/latest or from any Download button on https://myfile-app.vercel.app.
 
 **Which cloud drives and network protocols are supported?**
 My File supports Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex, plus SMB, FTP, SFTP, and WebDAV.
