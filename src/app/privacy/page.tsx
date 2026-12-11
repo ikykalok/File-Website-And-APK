@@ -29,7 +29,7 @@ export default function PrivacyPage() {
       <div style={{ marginBottom: "32px" }}>
         <Link
           href="/"
-          className="button button-small"
+          className="pill-btn pill-btn-outline pill-btn-sm"
           style={{ display: "inline-flex", textDecoration: "none" }}
         >
           &larr; Back to My File
@@ -37,10 +37,10 @@ export default function PrivacyPage() {
       </div>
 
       <article style={{ display: "flex", flexDirection: "column", gap: "20px", lineHeight: 1.7 }}>
-        <div className="section-label" style={{ marginBottom: "0" }}>
+        <div className="editorial-pill-tag" style={{ marginBottom: "0", alignSelf: "flex-start" }}>
           Legal Documentation
         </div>
-        <h1 style={{ fontSize: "clamp(34px, 4.5vw, 52px)", letterSpacing: "-2px", marginBottom: "4px" }}>
+        <h1 style={{ fontSize: "clamp(34px, 4.5vw, 48px)", fontWeight: 300, letterSpacing: "-0.03em", marginBottom: "4px" }}>
           Privacy Policy
         </h1>
         <p style={{ color: "var(--muted)", fontSize: "14px", margin: 0 }}>
@@ -180,12 +180,12 @@ export default function PrivacyPage() {
           By using My File, you consent to this Privacy Policy. For questions or requests, please
           visit{" "}
           <a
-            href="https://github.com/ikykalok/File-Website-And-APK"
+            href="https://github.com/ikykalok/File-App"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "#2c6e58", textDecoration: "underline", fontWeight: 600 }}
+            style={{ color: "var(--moss)", textDecoration: "underline", fontWeight: 600 }}
           >
-            github.com/ikykalok/File-Website-And-APK
+            github.com/ikykalok/File-App
           </a>
           .
         </p>

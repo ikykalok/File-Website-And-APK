@@ -98,22 +98,31 @@ export default function BlogIndexPage() {
           alignItems: "center",
           flexWrap: "wrap",
           gap: "12px",
-          marginBottom: "32px",
+          marginBottom: "36px",
         }}
       >
-        <Link href="/" className="button button-small">
+        <Link href="/" className="pill-btn pill-btn-outline pill-btn-sm">
           &larr; Back to My File
         </Link>
-        <span className="section-label" style={{ marginBottom: 0 }}>
+        <span className="editorial-pill-tag" style={{ marginBottom: 0 }}>
           {posts.length} Guides Published
         </span>
       </div>
 
-      <header style={{ marginBottom: "36px", maxWidth: "760px" }}>
-        <h1 style={{ fontSize: "clamp(36px, 5vw, 56px)", letterSpacing: "-2px", marginBottom: "14px" }}>
-          My File <span>Blog</span>
+      <header style={{ marginBottom: "40px", maxWidth: "760px" }}>
+        <div className="editorial-eyebrow">Editorial Guides</div>
+        <h1
+          style={{
+            fontSize: "clamp(36px, 5vw, 54px)",
+            fontWeight: 300,
+            letterSpacing: "-0.03em",
+            lineHeight: 1.08,
+            margin: "0 0 14px",
+          }}
+        >
+          My File <em style={{ fontStyle: "normal", color: "var(--sage)", fontWeight: 500 }}>Blog</em>
         </h1>
-        <p style={{ fontSize: "17px", color: "var(--muted)", lineHeight: 1.6, margin: 0 }}>
+        <p style={{ fontSize: "17px", color: "var(--muted)", lineHeight: 1.65, margin: 0 }}>
           Clear, tested guides on Android storage cleanup, offline file management, Wi-Fi PC
           transfers, and getting the most out of My File.
         </p>

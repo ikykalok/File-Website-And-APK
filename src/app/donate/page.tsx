@@ -81,8 +81,8 @@ export default function DonatePage() {
           Redirecting in <span id="countdown">5</span>s...
         </div>
 
-        <button id="skip-btn" type="button" className="btn btn-primary ripple">
-          Skip
+        <button id="skip-btn" type="button" className="pill-btn pill-btn-primary">
+          Skip &rarr;
         </button>
       </div>
     </main>

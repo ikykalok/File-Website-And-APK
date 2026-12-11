@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { DEVELOPER } from "@/lib/site";
 
 interface AboutSupportSectionProps {
   apkDownloadUrl: string;
   latestVersion: string | null;
+  hasApk: boolean;
+  fileSizeLabel: string | null;
 }
 
 const UPI_ID = "7014180967@fam";
@@ -12,6 +15,8 @@ const UPI_ID = "7014180967@fam";
 export function AboutSupportSection({
   apkDownloadUrl,
   latestVersion,
+  hasApk,
+  fileSizeLabel,
 }: AboutSupportSectionProps) {
   const [copied, setCopied] = useState(false);
 
@@ -37,20 +42,24 @@ export function AboutSupportSection({
     }
   };
 
+  const versionDetail = hasApk && latestVersion
+    ? ` (${latestVersion}${fileSizeLabel ? ` · ${fileSizeLabel}` : ""})`
+    : " (GitHub Releases)";
+
   return (
-    <section className="section about-support" aria-label="About and Support">
+    <section className="section about-support" id="about" aria-label="About and Support">
       <div className="about-support-grid">
         {/* Left Card: About */}
         <article className="about-support-card">
           <div>
-            <div className="about-support-badge badge-lavender">
+            <div className="about-support-badge">
               <svg
-                width="14"
-                height="14"
+                width="13"
+                height="13"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -63,25 +72,25 @@ export function AboutSupportSection({
             <h2>Hi, I&apos;m Alok.</h2>
             <p>
               I&apos;m a student and independent developer who built My File out of a passion for a
-              clean, ad-free, offline-first file manager on Android — combining thoughtful design,
-              fast storage performance, and open development without corporate clutter.
+              clean, ad-free, offline-first file manager on Android—combining calm editorial
+              clarity, fast storage performance, and open development without corporate clutter.
             </p>
           </div>
 
           <div className="about-support-actions-row">
             <a
-              href="https://github.com/ikykalok"
+              href={DEVELOPER.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="button about-btn-neutral"
+              className="pill-btn pill-btn-outline"
             >
               <svg
-                width="17"
-                height="17"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -91,18 +100,18 @@ export function AboutSupportSection({
               <span>GitHub</span>
             </a>
             <a
-              href="https://www.instagram.com/itsalok"
+              href={DEVELOPER.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="button about-btn-neutral"
+              className="pill-btn pill-btn-outline"
             >
               <svg
-                width="17"
-                height="17"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -117,16 +126,16 @@ export function AboutSupportSection({
         </article>
 
         {/* Right Card: Support & Download */}
-        <article className="about-support-card">
+        <article className="about-support-card" id="support">
           <div>
-            <div className="about-support-badge badge-pink">
+            <div className="about-support-badge">
               <svg
-                width="14"
-                height="14"
+                width="13"
+                height="13"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -137,8 +146,8 @@ export function AboutSupportSection({
             </div>
             <h2>Get My File on Android.</h2>
             <p>
-              Download the latest verified APK release directly, or fuel independent open-source
-              development.{latestVersion ? ` (${latestVersion})` : ""}
+              Download the latest verified APK release directly from GitHub, or fuel independent
+              open-source development.{versionDetail}
             </p>
           </div>
 
@@ -148,15 +157,15 @@ export function AboutSupportSection({
                 href={apkDownloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="button about-btn-neutral"
+                className="pill-btn pill-btn-primary"
               >
                 <svg
-                  width="17"
-                  height="17"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.75"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
@@ -165,21 +174,21 @@ export function AboutSupportSection({
                   <path d="m7 10 5 5 5-5" />
                   <path d="M5 21h14" />
                 </svg>
-                <span>Download App</span>
+                <span>{hasApk ? "Download APK" : "Download App"}</span>
               </a>
               <a
-                href="https://buymeacoffee.com/ikyk"
+                href={DEVELOPER.buyMeACoffeeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="button about-btn-yellow"
+                className="pill-btn pill-btn-outline"
               >
                 <svg
-                  width="17"
-                  height="17"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.75"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
@@ -195,18 +204,18 @@ export function AboutSupportSection({
             <button
               type="button"
               onClick={handleCopyUpi}
-              className="button about-btn-lavender about-btn-full"
+              className="pill-btn pill-btn-subtle about-btn-full"
               aria-live="polite"
             >
               {copied ? (
                 <>
                   <svg
-                    width="17"
-                    height="17"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.2"
+                    strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
@@ -218,12 +227,12 @@ export function AboutSupportSection({
               ) : (
                 <>
                   <svg
-                    width="17"
-                    height="17"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"

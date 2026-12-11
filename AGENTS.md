@@ -11,7 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # PERMANENT AGENT INSTRUCTIONS: AUTOMATIC GITHUB SYNCHRONIZATION
 
 ## GitHub Repository
-- **Remote URL**: `https://github.com/ikykalok/File-Website-And-APK.git`
+- **Remote URL**: `https://github.com/ikykalok/File-Website.git`
 - **Default Branch**: `main`
 - **Remote Name**: `origin`
 

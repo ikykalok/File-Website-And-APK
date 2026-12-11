@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/lib/blog";
-import { GITHUB_LATEST_RELEASE_FALLBACK } from "@/lib/github";
+import { getLatestApkRelease } from "@/lib/github-release";
 import { DEVELOPER, SITE_LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
+
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
@@ -66,6 +68,7 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const related = getRelatedPosts(post, 6);
+  const release = await getLatestApkRelease();
   const postUrl = `${SITE_URL}/blog/${post.slug}`;
 
   const graphItems: Record<string, unknown>[] = [
@@ -85,7 +88,12 @@ export default async function BlogPostPage({
         "@type": "Person",
         name: post.author === "My File Team" ? DEVELOPER.name : post.author,
         url: DEVELOPER.githubUrl,
-        sameAs: [DEVELOPER.githubUrl, DEVELOPER.repoUrl, DEVELOPER.instagramUrl],
+        sameAs: [
+          DEVELOPER.githubUrl,
+          DEVELOPER.appRepoUrl,
+          DEVELOPER.websiteRepoUrl,
+          DEVELOPER.instagramUrl,
+        ],
       },
       publisher: {
         "@type": "Organization",
@@ -145,7 +153,7 @@ export default async function BlogPostPage({
           flexWrap: "wrap",
           gap: "8px",
           fontSize: "13px",
-          fontWeight: 700,
+          fontWeight: 500,
           color: "var(--muted)",
           marginBottom: "24px",
         }}
@@ -160,34 +168,45 @@ export default async function BlogPostPage({
       {/* Article Header */}
       <header
         style={{
-          background: "var(--offwhite)",
-          border: "1.5px solid var(--ink)",
+          background: "var(--surface)",
+          border: "1px solid var(--hairline)",
           borderRadius: "24px",
           padding: "32px",
-          marginBottom: "32px",
+          marginBottom: "28px",
         }}
       >
-        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "14px" }}>
+        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "14px", alignItems: "center" }}>
           <span
             style={{
-              fontSize: "12px",
-              fontWeight: 800,
+              fontSize: "11px",
+              fontWeight: 600,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
               padding: "4px 12px",
               borderRadius: "999px",
-              background: "var(--yellow)",
-              border: "1.5px solid var(--ink)",
+              background: "var(--canvas)",
+              border: "1px solid var(--hairline)",
+              color: "var(--ink)",
             }}
           >
             {post.category}
           </span>
-          <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--muted)", padding: "4px 0" }}>
+          <span style={{ fontSize: "12px", color: "var(--muted)" }}>
             {post.readingTime} · Updated {post.updatedAt}
           </span>
         </div>
-        <h1 style={{ fontSize: "clamp(28px, 4vw, 44px)", lineHeight: 1.12, letterSpacing: "-1.5px", marginBottom: "14px" }}>
+        <h1
+          style={{
+            fontSize: "clamp(28px, 4vw, 42px)",
+            fontWeight: 400,
+            lineHeight: 1.15,
+            letterSpacing: "-0.02em",
+            margin: "0 0 14px",
+          }}
+        >
           {post.title}
         </h1>
-        <p style={{ fontSize: "17px", color: "var(--muted)", lineHeight: 1.6, margin: 0 }}>
+        <p style={{ fontSize: "17px", color: "var(--muted)", lineHeight: 1.65, margin: 0 }}>
           {post.description}
         </p>
       </header>
@@ -196,14 +215,14 @@ export default async function BlogPostPage({
       {post.headings.length > 0 && (
         <aside
           style={{
-            background: "var(--lavender)",
-            border: "1.5px solid var(--ink)",
+            background: "var(--surface)",
+            border: "1px solid var(--hairline)",
             borderRadius: "20px",
             padding: "20px 24px",
-            marginBottom: "32px",
+            marginBottom: "28px",
           }}
         >
-          <strong style={{ display: "block", fontSize: "14px", fontWeight: 800, marginBottom: "10px" }}>
+          <strong style={{ display: "block", fontSize: "13px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "10px" }}>
             In this guide
           </strong>
           <ul style={{ margin: 0, paddingLeft: "18px", display: "grid", gap: "6px", fontSize: "14px" }}>
@@ -211,7 +230,7 @@ export default async function BlogPostPage({
               .filter((h) => h.level === 2)
               .map((h) => (
                 <li key={h.id}>
-                  <a href={`#${h.id}`} style={{ fontWeight: 600, textDecoration: "underline" }}>
+                  <a href={`#${h.id}`} style={{ fontWeight: 500, textDecoration: "underline", color: "var(--moss)" }}>
                     {h.text}
                   </a>
                 </li>
@@ -224,8 +243,8 @@ export default async function BlogPostPage({
       <article
         className="blog-prose"
         style={{
-          background: "var(--offwhite)",
-          border: "1.5px solid var(--ink)",
+          background: "var(--surface)",
+          border: "1px solid var(--hairline)",
           borderRadius: "24px",
           padding: "32px",
           lineHeight: 1.75,
@@ -239,8 +258,8 @@ export default async function BlogPostPage({
       <section
         style={{
           marginTop: "36px",
-          background: "var(--yellow)",
-          border: "1.5px solid var(--ink)",
+          background: "var(--surface)",
+          border: "1px solid var(--hairline)",
           borderRadius: "24px",
           padding: "28px",
           display: "flex",
@@ -251,28 +270,27 @@ export default async function BlogPostPage({
         }}
       >
         <div>
-          <strong style={{ display: "block", fontSize: "20px", fontWeight: 800, marginBottom: "4px" }}>
+          <strong style={{ display: "block", fontSize: "20px", fontWeight: 500, marginBottom: "4px" }}>
             Manage your Android files faster with My File
           </strong>
-          <span style={{ fontSize: "14px", color: "var(--ink)" }}>
+          <span style={{ fontSize: "14px", color: "var(--muted)" }}>
             Clean storage analysis, built-in viewers, cloud drives, and local network access.
           </span>
         </div>
         <a
-          href={GITHUB_LATEST_RELEASE_FALLBACK}
-          className="button"
+          href={release.downloadUrl}
+          className="pill-btn pill-btn-primary"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ background: "#FFFFFF" }}
         >
-          Download Free APK
+          {release.hasApk ? "Download APK" : "Download App"} &rarr;
         </a>
       </section>
 
       {/* Related Posts */}
       {related.length > 0 && (
         <section style={{ marginTop: "48px" }}>
-          <h2 style={{ fontSize: "26px", fontWeight: 800, marginBottom: "18px" }}>
+          <h2 style={{ fontSize: "26px", fontWeight: 400, letterSpacing: "-0.02em", marginBottom: "18px" }}>
             Related guides
           </h2>
           <div
@@ -287,20 +305,20 @@ export default async function BlogPostPage({
                 key={r.slug}
                 href={`/blog/${r.slug}`}
                 style={{
-                  background: "var(--offwhite)",
-                  border: "1.5px solid var(--ink)",
+                  background: "var(--surface)",
+                  border: "1px solid var(--hairline)",
                   borderRadius: "18px",
-                  padding: "18px",
+                  padding: "20px",
                   textDecoration: "none",
                 }}
               >
-                <span style={{ fontSize: "11px", fontWeight: 800, color: "var(--muted)" }}>
+                <span style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)" }}>
                   {r.category}
                 </span>
-                <h3 style={{ fontSize: "16px", fontWeight: 800, marginTop: "6px", marginBottom: "6px" }}>
+                <h3 style={{ fontSize: "16px", fontWeight: 500, marginTop: "8px", marginBottom: "8px", color: "var(--ink)" }}>
                   {r.title}
                 </h3>
-                <span style={{ fontSize: "12px", fontWeight: 700 }}>Read &rarr;</span>
+                <span style={{ fontSize: "12px", fontWeight: 500, color: "var(--moss)" }}>Read &rarr;</span>
               </Link>
             ))}
           </div>
